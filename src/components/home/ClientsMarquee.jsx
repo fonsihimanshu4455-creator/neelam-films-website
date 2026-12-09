@@ -16,7 +16,7 @@ function ClientLogo({ c }) {
           alt={c.name}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="h-11 w-auto max-w-[8.5rem] object-contain opacity-80 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-12 md:max-w-[10rem]"
+          className="h-11 w-auto max-w-[8.5rem] object-contain opacity-50 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-12 md:max-w-[10rem]"
         />
       ) : (
         <span className="whitespace-nowrap text-sm font-semibold text-ink-700">{c.name}</span>

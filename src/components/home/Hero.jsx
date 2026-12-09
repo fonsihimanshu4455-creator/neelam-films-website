@@ -1,13 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Volume2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import Button from '../common/Button'
 import VideoModal from '../common/VideoModal'
 
-// Footage runs on its own for this long before the words come in.
-const WORDS_AFTER = 1.1
+// Letterbox opens, footage runs alone, then the words come in.
+const BARS = 1.0
+const WORDS_AFTER = 1.5
 const EASE = [0.16, 1, 0.3, 1]
+
+/** Camera-style running timecode (25 fps), counted from page load. */
+function Timecode({ run }) {
+  const [t, setT] = useState(0)
+  useEffect(() => {
+    if (!run) return
+    const start = performance.now()
+    const id = setInterval(() => setT(performance.now() - start), 40)
+    return () => clearInterval(id)
+  }, [run])
+  const f = Math.floor(t / 40)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${pad(Math.floor(f / 90000))}:${pad(Math.floor(f / 1500) % 60)}:${pad(Math.floor(f / 25) % 60)}:${pad(f % 25)}`
+}
 
 /**
  * Full-screen muted showreel; the headline arrives after the footage,
@@ -71,22 +86,56 @@ export default function Hero() {
             tabIndex={-1}
             aria-hidden="true"
             style={cover}
-            src={`https://www.youtube.com/embed/${vid}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&playlist=${vid}`}
+            src={`https://www.youtube.com/embed/${vid}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&cc_load_policy=0&iv_load_policy=3&playlist=${vid}`}
             allow="autoplay; encrypted-media"
             frameBorder="0"
           />
         </div>
       )}
 
-      {/* Scrim: only where the words sit (bottom), the rest of the frame stays clean */}
+      {/* Scrim: dims the footage overall (its own titles and captions recede) and goes
+          near-solid behind the words on the left and bottom. */}
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
         style={{
           background:
-            'linear-gradient(to top, rgba(18,10,13,0.92) 0%, rgba(18,10,13,0.66) 38%, rgba(18,10,13,0.3) 66%, rgba(18,10,13,0) 86%), linear-gradient(to right, rgba(18,10,13,0.55) 0%, rgba(18,10,13,0) 62%)',
+            'linear-gradient(to right, rgba(18,10,13,0.9) 0%, rgba(18,10,13,0.72) 34%, rgba(18,10,13,0.25) 70%, rgba(18,10,13,0.1) 100%), linear-gradient(to top, rgba(18,10,13,0.95) 0%, rgba(18,10,13,0.5) 40%, rgba(18,10,13,0) 75%), rgba(18,10,13,0.25)',
         }}
       />
+
+      {/* Opening: the letterbox bars part like a cinema screen (siblings of the
+          iframe, never its ancestors, so the transform is safe). */}
+      {!reduce && (
+        <>
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-30 h-1/2 origin-top bg-ink-950"
+            initial={{ scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ duration: BARS, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1/2 origin-bottom bg-ink-950"
+            initial={{ scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ duration: BARS, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+          />
+        </>
+      )}
+
+      {/* Camera monitor marks: REC + running timecode, top right */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-5 top-[104px] z-20 flex items-center gap-2.5 font-mono text-xs tracking-[0.12em] text-cream-200 md:right-8 md:text-sm"
+      >
+        <span className={`h-2 w-2 rounded-full bg-red-600 ${reduce ? '' : 'animate-pulse'}`} />
+        <span>REC</span>
+        <span className="tabular-nums text-gold-400">
+          <Timecode run={!reduce} />
+        </span>
+      </div>
 
       {/* Clicking the footage opens it with sound */}
       <button
@@ -99,7 +148,7 @@ export default function Hero() {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
         <div className="mx-auto max-w-7xl px-5 pb-10 md:px-8 md:pb-14">
-          <h1 className="max-w-[17ch] text-[clamp(2.9rem,8.4vw,6rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.01em] !text-bone">
+          <h1 className="max-w-[15ch] text-[clamp(3.1rem,9.6vw,7.75rem)] font-black uppercase leading-[0.86] tracking-[-0.015em] !text-bone [text-shadow:0_2px_30px_rgba(18,10,13,0.55)]">
             {words.map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-top">
                 <motion.span className="inline-block" {...rise(i)}>
@@ -112,7 +161,7 @@ export default function Hero() {
 
           <motion.p
             {...fade(0)}
-            className="mt-5 max-w-[46ch] text-base leading-relaxed text-cream-200 md:text-lg"
+            className="mt-6 max-w-[46ch] border-l-2 border-gold-400 pl-4 text-base leading-relaxed text-cream-100 md:text-lg"
           >
             {hero.subheadline}
           </motion.p>
