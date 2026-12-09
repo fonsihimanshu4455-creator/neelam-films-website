@@ -9,7 +9,7 @@ import ContactLink from '../components/common/ContactLink'
 import { mailHref, mapHref, telHref, waHref } from '../lib/contactLinks'
 import { faqSchema } from '../lib/faqSchema'
 
-const FAQS = [
+const faqsFor = (contact) => [
   {
     q: 'How soon will I hear back?',
     a: 'Within 24 hours, usually the same day. If you turn on "Reply on WhatsApp", we answer there; otherwise we call you on the number you give.',
@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: 'Can I visit the studio?',
-    a: 'Yes. Call or WhatsApp us first to fix a time, and use "Get directions" on this page to reach our Mayur Vihar office.',
+    a: `Yes. Call or WhatsApp us first to fix a time, and use "Get directions" on this page to reach us at ${contact.address}.`,
   },
 ]
 
@@ -202,6 +202,7 @@ function summary(f, groups) {
 export default function Contact() {
   const { data } = useData()
   const { contact, services, equipment = [] } = data
+  const FAQS = faqsFor(contact)
   const navigate = useNavigate()
   const reduce = useReducedMotion()
   const [searchParams] = useSearchParams()

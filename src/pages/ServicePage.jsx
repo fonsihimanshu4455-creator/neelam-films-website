@@ -19,7 +19,7 @@ import EquipmentGrid from '../components/services/EquipmentGrid'
  * FAQs for a service — uses service.faqs from services.json if present,
  * otherwise falls back to a sensible, brand-appropriate default set.
  */
-function getFaqs(service) {
+function getFaqs(service, contact) {
   if (service.faqs && service.faqs.length) return service.faqs
   const name = service.title.toLowerCase()
   return [
@@ -29,7 +29,7 @@ function getFaqs(service) {
     },
     {
       q: 'Do you work across Delhi NCR and outside?',
-      a: 'Yes. We are based in Mayur Vihar, Delhi and regularly work across Delhi NCR. For projects outside NCR we travel too — just tell us the location and we will include it in the quote.',
+      a: `Yes. Our studio is at ${contact.address}, and we regularly work across Delhi NCR. For projects outside NCR we travel too — just tell us the location and we will include it in the quote.`,
     },
     {
       q: 'How do payments and booking work?',
@@ -63,7 +63,7 @@ export default function ServicePage({ serviceId }) {
     )
   }
 
-  const faqs = getFaqs(service)
+  const faqs = getFaqs(service, data.contact)
   const schema = [
     {
       '@context': 'https://schema.org',

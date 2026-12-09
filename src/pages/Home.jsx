@@ -1,4 +1,5 @@
 import Seo from '../components/common/Seo'
+import { useData } from '../context/DataContext'
 import Hero from '../components/home/Hero'
 import ClientsMarquee from '../components/home/ClientsMarquee'
 import ServicesGrid from '../components/home/ServicesGrid'
@@ -8,14 +9,14 @@ import CTASection from '../components/common/CTASection'
 import Faq from '../components/common/Faq'
 import { faqSchema } from '../lib/faqSchema'
 
-const FAQS = [
+const faqsFor = (contact) => [
   {
     q: 'What does Neelam Films do?',
     a: 'We are a Delhi production house working since 1995: film and ad production, live event coverage, multi-camera live streaming, podcasts, a recording studio and camera and equipment rental.',
   },
   {
     q: 'Where are you based, and do you travel?',
-    a: 'Our office is in Mayur Vihar, Delhi, and most of our work is across Delhi NCR. We travel for projects outside NCR and include travel in the quote.',
+    a: `Our studio is at ${contact.address}, and most of our work is across Delhi NCR. We travel for projects outside NCR and include travel in the quote.`,
   },
   {
     q: 'Can you stream an event live?',
@@ -32,6 +33,8 @@ const FAQS = [
 ]
 
 export default function Home() {
+  const { data } = useData()
+  const FAQS = faqsFor(data.contact)
   return (
     <>
       <Seo
