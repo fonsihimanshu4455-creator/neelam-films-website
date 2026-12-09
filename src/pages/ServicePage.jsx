@@ -12,6 +12,7 @@ import Icon from '../components/common/Icon'
 import Reveal from '../components/common/Reveal'
 import Faq from '../components/common/Faq'
 import { faqSchema } from '../lib/faqSchema'
+import { telHref, waHref } from '../lib/contactLinks'
 import EquipmentGrid from '../components/services/EquipmentGrid'
 
 /**
@@ -292,9 +293,7 @@ export default function ServicePage({ serviceId }) {
                 Get a free quote <ArrowRight size={18} />
               </Button>
               <a
-                href={`https://wa.me/${data.contact.whatsapp}?text=${encodeURIComponent(
-                  `Hi Neelam Films, I'm interested in ${service.title}. Please share details.`
-                )}`}
+                href={waHref(data.contact, `Hi Neelam Films, I'm interested in ${service.title}. Please share details.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-ink-950 shadow-sm transition hover:brightness-95"
@@ -302,7 +301,7 @@ export default function ServicePage({ serviceId }) {
                 <MessageCircle size={16} fill="currentColor" /> WhatsApp
               </a>
               <a
-                href={`tel:+${data.contact.phoneRaw}`}
+                href={telHref(data.contact)}
                 className="inline-flex items-center gap-2 rounded-full border border-primary-700/40 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-primary-700 transition hover:bg-primary-700 hover:text-white"
               >
                 <Phone size={16} /> Call now

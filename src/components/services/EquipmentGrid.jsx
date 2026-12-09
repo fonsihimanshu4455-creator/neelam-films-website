@@ -3,14 +3,10 @@ import { motion } from 'framer-motion'
 import { Camera, Aperture, Lightbulb, Mic, MoveVertical, GitCommitVertical, Plane, SlidersHorizontal, Building2, MessageCircle } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import SectionHeader from '../common/SectionHeader'
+import { waHref } from '../../lib/contactLinks'
 
-// WhatsApp number for rental enquiries (+91 99990 00873)
-const WHATSAPP_NUMBER = '919999000873'
-const rentLink = (e) => {
-  const wave = '\u{1F44B}' // 👋 as an escape so it never breaks during build/encoding
-  const msg = `Hi Neelam Films ${wave} I want to rent the *${e.name}* (${e.rate} / ${e.unit}). Please share availability & best price.`
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
-}
+const rentLink = (contact, e) =>
+  waHref(contact, `Hi Neelam Films, I want to rent the *${e.name}* (${e.rate} / ${e.unit}). Please share availability & best price.`)
 
 const CATEGORY_ICONS = {
   Camera,
@@ -100,7 +96,7 @@ export default function EquipmentGrid() {
                       <span className="text-sm font-medium text-ink-700"> / {e.unit}</span>
                     </span>
                     <a
-                      href={rentLink(e)}
+                      href={rentLink(data.contact, e)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-xs font-semibold text-ink-950 shadow-sm transition hover:brightness-95"

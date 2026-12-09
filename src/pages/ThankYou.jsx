@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, ArrowRight, MessageCircle, Phone } from 'lucide-react'
 import { useData } from '../context/DataContext'
+import { telHref, waHref } from '../lib/contactLinks'
 import Seo from '../components/common/Seo'
 
 /**
@@ -50,7 +51,7 @@ export default function ThankYou() {
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a
-            href={`https://wa.me/${contact.whatsapp}?text=Hi%20Neelam%20Films`}
+            href={waHref(contact)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-ink-950 shadow-sm transition hover:brightness-95"
@@ -58,7 +59,7 @@ export default function ThankYou() {
             <MessageCircle size={18} fill="currentColor" /> Chat on WhatsApp
           </a>
           <a
-            href={`tel:+${contact.phoneRaw}`}
+            href={telHref(contact)}
             className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3 text-sm font-semibold text-primary-700 transition hover:border-primary-700"
           >
             <Phone size={18} /> {contact.phone}

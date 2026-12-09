@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { useData } from '../../context/DataContext'
+import ContactLink from '../common/ContactLink'
+import { mailHref, mapHref, telHref, waHref } from '../../lib/contactLinks'
 import Logo from '../common/Logo'
 
 /* ---- Brand social logos (inline SVG, crisp at any size) ---- */
@@ -51,8 +53,8 @@ export default function Footer() {
 
   const socials = [
     { Logo: InstagramLogo, href: contact.instagramUrl, label: 'Instagram' },
-    { Logo: WhatsAppLogo, href: `https://wa.me/${contact.whatsapp}`, label: 'WhatsApp' },
-    { Logo: GmailLogo, href: `mailto:${contact.email}`, label: 'Email' },
+    { Logo: WhatsAppLogo, href: waHref(contact), label: 'WhatsApp' },
+    { Logo: GmailLogo, href: mailHref(contact), label: 'Email' },
   ]
 
   return (
@@ -113,15 +115,15 @@ export default function Footer() {
           <ul className="mt-4 space-y-4 text-[15px]">
             <li className="flex gap-3">
               <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
-              <span className="font-data text-small leading-relaxed">{contact.address}</span>
+              <ContactLink href={mapHref(contact)} className="font-data text-small leading-relaxed">{contact.address}</ContactLink>
             </li>
             <li className="flex gap-3">
               <Phone size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
-              <a href={`tel:+${contact.phoneRaw}`} className="font-data hover:text-primary-700">{contact.phone}</a>
+              <ContactLink href={telHref(contact)} className="font-data">{contact.phone}</ContactLink>
             </li>
             <li className="flex gap-3">
               <Mail size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
-              <a href={`mailto:${contact.email}`} className="break-all hover:text-primary-700">{contact.email}</a>
+              <ContactLink href={mailHref(contact)} className="break-all">{contact.email}</ContactLink>
             </li>
             {contact.hours && <li className="pl-[30px] font-data text-small">{contact.hours}</li>}
           </ul>

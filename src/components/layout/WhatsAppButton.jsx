@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { MessageCircle } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
+import { waHref } from '../../lib/contactLinks'
 import { useData } from '../../context/DataContext'
 
 /**
@@ -9,8 +10,7 @@ import { useData } from '../../context/DataContext'
  */
 export default function WhatsAppButton() {
   const { data } = useData()
-  const number = data.contact.whatsapp
-  const url = `https://wa.me/${number}?text=Hi%20Neelam%20Films`
+  const url = waHref(data.contact)
   const { pathname } = useLocation()
   if (pathname === '/contact') return null
 

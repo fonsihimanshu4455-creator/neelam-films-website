@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useData } from '../context/DataContext'
 import Seo from '../components/common/Seo'
 import Faq from '../components/common/Faq'
+import ContactLink from '../components/common/ContactLink'
+import { mailHref, mapHref, telHref, waHref } from '../lib/contactLinks'
 import { faqSchema } from '../lib/faqSchema'
 
 const FAQS = [
@@ -35,16 +37,55 @@ const FAQS = [
 // so the sheet and the script need no new columns.
 const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfg6fbi_k9mB1cOA6SgAWI1T-qHb8Fdw996LB8iFmVuGnhsuGPEg6aFS67qzOka6teuA/exec'
 
-const STEPS = ['What you need', 'When and where', 'About you']
-const TITLES = ['What do you need?', 'When and where?', 'Who should we reply to?']
-const BUDGETS = ['Under ₹50k', '₹50k – 2L', '₹2L – 5L', '₹5L+', 'Not sure yet']
+const STEPS = ['What you need', 'Details', 'About you']
+const TITLES = ['What do you need?', 'Tell us the details', 'Who should we reply to?']
+const STORE = 'nf_contact_form'
+
+// Which step-2 questions each service gets, by service id (services.json)
+const GROUP_OF = {
+  'recording-studio': 'studio',
+  podcast: 'studio',
+  'equipment-rental': 'rental',
+  'live-events': 'event',
+  'live-streaming': 'event',
+  production: 'production',
+  'web-development': 'digital',
+  'app-development': 'digital',
+  'digital-growth': 'digital',
+}
+const GROUP_TITLE = {
+  studio: 'Studio session',
+  rental: 'Equipment rental',
+  event: 'Event',
+  production: 'Shoot',
+  digital: 'Website, app or digital',
+  other: 'Date and place',
+}
+const SLOTS = ['Morning', 'Afternoon', 'Evening']
+const PLATFORMS = ['YouTube', 'Facebook', 'Instagram', 'Zoom', 'Other']
+const KINDS = ['Ad film', 'Corporate film', 'Music video', 'Short film']
 
 const INITIAL = {
   services: [],
-  date: '',
-  place: '',
-  scale: '',
+  studioDate: '',
+  studioSlot: '',
+  studioAmount: '',
+  pickup: '',
+  returnDate: '',
+  equipment: [],
+  eventDate: '',
+  eventPlace: '',
+  eventScale: '',
+  platforms: [],
+  shootDate: '',
+  shootEnd: '',
+  shootPlace: '',
+  shootKind: [],
+  deadline: '',
+  otherDate: '',
+  otherPlace: '',
   budget: '',
+  budgetUnsure: true,
   name: '',
   phone: '',
   whatsapp: true,
@@ -53,13 +94,62 @@ const INITIAL = {
   link: '',
 }
 
-const today = () => new Date().toISOString().slice(0, 10)
+// Local date (en-CA gives YYYY-MM-DD); toISOString would give yesterday before 5:30 AM in India
+const today = () => new Date().toLocaleDateString('en-CA')
+const inr = (digits) => (digits ? Number(digits).toLocaleString('en-IN') : '')
+// '2027-03-09' -> '9 Mar 2027' (parsed as a local date, so it never shifts a day)
+const nice = (d) => {
+  if (!d) return ''
+  const [y, m, day] = d.split('-').map(Number)
+  return new Date(y, m - 1, day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+const toggleIn = (list, v) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
+
+function loadSaved() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null')
+    if (saved && saved.form) return { form: { ...INITIAL, ...saved.form }, step: Math.min(Math.max(saved.step | 0, 0), 2) }
+  } catch {
+    // private mode or a broken value: start fresh
+  }
+  return { form: INITIAL, step: 0 }
+}
+function save(value) {
+  try {
+    if (value) sessionStorage.setItem(STORE, JSON.stringify(value))
+    else sessionStorage.removeItem(STORE)
+  } catch {
+    // storage full or blocked: the form still works, it just won't survive a refresh
+  }
+}
+
+/** Step-2 groups for the chosen services, in a stable order. */
+function groupsFor(titles, services) {
+  const ids = titles.map((t) => GROUP_OF[services.find((s) => s.title === t)?.id] || 'other')
+  return Object.keys(GROUP_TITLE).filter((g) => ids.includes(g))
+}
 
 /** Returns { field: message } for the fields of one step. */
-function validate(step, f) {
+function validate(step, f, groups) {
   const e = {}
   if (step === 0 && f.services.length === 0) e.services = 'Pick at least one service.'
-  if (step === 1 && f.date && f.date < today()) e.date = 'This date has passed. Pick today or a later date.'
+  if (step === 1) {
+    const shown = {
+      studio: ['studioDate'],
+      rental: ['pickup', 'returnDate'],
+      event: ['eventDate'],
+      production: ['shootDate', 'shootEnd'],
+      digital: ['deadline'],
+      other: ['otherDate'],
+    }
+    groups.flatMap((g) => shown[g]).forEach((k) => {
+      if (f[k] && f[k] < today()) e[k] = 'This date has passed. Pick today or a later date.'
+    })
+    if (groups.includes('rental') && f.pickup && f.returnDate && f.returnDate < f.pickup)
+      e.returnDate = 'Return date must be on or after the pickup date.'
+    if (groups.includes('production') && f.shootDate && f.shootEnd && f.shootEnd < f.shootDate)
+      e.shootEnd = 'Last shoot day must be on or after the first.'
+  }
   if (step === 2) {
     if (f.name.trim().length < 2) e.name = 'Please write your name.'
     if (f.phone.replace(/\D/g, '').length !== 10) e.phone = 'Enter a 10-digit mobile number, without +91.'
@@ -69,13 +159,38 @@ function validate(step, f) {
   return e
 }
 
-/** One readable line of answers, for the sheet's message column. */
-function summary(f) {
+/** Every answer as { label, value, step }: drives the review list and the sheet message. */
+function answers(f, groups) {
+  const has = (g) => groups.includes(g)
+  const list = (a) => a.join(', ')
+  const range = (a, b) => (a && b && a !== b ? `${nice(a)} to ${nice(b)}` : nice(a || b))
   return [
-    f.date && `Date: ${f.date}`,
-    f.place && `City/venue: ${f.place}`,
-    f.scale && `Duration/guests: ${f.scale}`,
-    f.budget && `Budget: ${f.budget}`,
+    { step: 0, label: 'Services', value: list(f.services) },
+    has('studio') && { step: 1, label: 'Studio date', value: nice(f.studioDate) },
+    has('studio') && { step: 1, label: 'Time slot', value: f.studioSlot },
+    has('studio') && { step: 1, label: 'Hours or songs', value: f.studioAmount },
+    has('rental') && { step: 1, label: 'Rental', value: range(f.pickup, f.returnDate) },
+    has('rental') && { step: 1, label: 'Equipment', value: list(f.equipment) },
+    has('event') && { step: 1, label: 'Event date', value: nice(f.eventDate) },
+    has('event') && { step: 1, label: 'Venue or city', value: f.eventPlace },
+    has('event') && { step: 1, label: 'Guests or duration', value: f.eventScale },
+    has('event') && { step: 1, label: 'Stream on', value: list(f.platforms) },
+    has('production') && { step: 1, label: 'Shoot dates', value: range(f.shootDate, f.shootEnd) },
+    has('production') && { step: 1, label: 'Location', value: f.shootPlace },
+    has('production') && { step: 1, label: 'Making', value: list(f.shootKind) },
+    has('digital') && { step: 1, label: 'Live by', value: nice(f.deadline) },
+    has('other') && { step: 1, label: 'Date', value: nice(f.otherDate) },
+    has('other') && { step: 1, label: 'Place', value: f.otherPlace },
+    { step: 1, label: 'Budget', value: f.budget ? `₹${inr(f.budget)}` : "Not sure yet / let's discuss" },
+  ].filter((r) => r && r.value)
+}
+
+/** One readable line for the sheet's message column (the sheet keeps its seven columns). */
+function summary(f, groups) {
+  return [
+    ...answers(f, groups)
+      .filter((r) => r.step === 1)
+      .map((r) => `${r.label}: ${r.value}`),
     `Reply on WhatsApp: ${f.whatsapp ? 'Yes' : 'No'}`,
     f.link && `Reference: ${f.link}`,
     f.message && `Message: ${f.message}`,
@@ -86,20 +201,34 @@ function summary(f) {
 
 export default function Contact() {
   const { data } = useData()
-  const { contact, services } = data
+  const { contact, services, equipment = [] } = data
   const navigate = useNavigate()
   const reduce = useReducedMotion()
   const [searchParams] = useSearchParams()
 
-  // Pre-fill from URL params (a pricing package "Book now" or a service page CTA)
-  const [form, setForm] = useState(() => {
-    const pre = searchParams.get('service')
-    return { ...INITIAL, services: pre ? [pre] : [], message: searchParams.get('message') || '' }
+  // Restore an unfinished form after a refresh, then apply any pre-fill from the URL
+  // (a pricing package "Book this" or a service page CTA).
+  const [initial] = useState(() => {
+    const saved = loadSaved()
+    const pre = searchParams.get('service')?.slice(0, 60)
+    const msg = searchParams.get('message')
+    const form = { ...saved.form }
+    const isNew = pre && !form.services.includes(pre)
+    if (isNew) form.services = [...form.services, pre]
+    if (msg && !form.message) form.message = msg
+    return { form, step: isNew ? 0 : saved.step }
   })
-  const [step, setStep] = useState(0)
+  const [form, setForm] = useState(initial.form)
+  const [step, setStep] = useState(initial.step)
   const [errors, setErrors] = useState({})
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  const [gearCat, setGearCat] = useState('')
+
+  useEffect(() => {
+    if (!sent) save({ form, step })
+  }, [form, step, sent])
+
   // After a step change, focus the new heading as soon as it mounts (it mounts
   // after the exit animation), so keyboard and screen-reader users land on it.
   const moved = useRef(false)
@@ -111,6 +240,7 @@ export default function Contact() {
   }
   const go = (n) => {
     moved.current = true
+    setErrors({})
     setStep(n)
   }
 
@@ -118,14 +248,26 @@ export default function Contact() {
     setForm((f) => ({ ...f, [key]: value }))
     setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e))
   }
-  const toggleService = (title) =>
-    set('services', form.services.includes(title) ? form.services.filter((s) => s !== title) : [...form.services, title])
+  const toggle = (key, v) => set(key, toggleIn(form[key], v))
+
+  const groups = groupsFor(form.services, services)
+  const priced = form.services
+    .map((t) => services.find((s) => s.title === t))
+    .filter((s) => s?.pricing?.length)
+  const gearCats = [...new Set(equipment.map((e) => e.category))]
+  const cat = gearCat || gearCats[0]
 
   const handleSubmit = async (ev) => {
     ev.preventDefault()
-    const e = validate(step, form)
+    // Ignore a second click while the next step is still mounting (a double-click would skip a step)
+    if (sending || moved.current) return
+    const e = validate(step, form, groups)
     setErrors(e)
-    if (Object.keys(e).length) return
+    if (Object.keys(e).length) {
+      // Move focus to the first field that needs fixing
+      requestAnimationFrame(() => document.querySelector('[aria-invalid="true"], #services-err')?.focus?.())
+      return
+    }
     if (step < 2) {
       go(step + 1)
       return
@@ -137,7 +279,7 @@ export default function Contact() {
       phone: `+91 ${form.phone.replace(/\D/g, '')}`,
       email: form.email.trim(),
       eventType: form.services.join(', ') || 'General Enquiry',
-      message: summary(form),
+      message: summary(form, groups),
       source: 'Website Contact Form',
       timestamp: new Date().toISOString(),
     }
@@ -158,6 +300,7 @@ export default function Contact() {
       window.fbq('track', 'Lead', { content_name: 'Website Contact Lead', content_category: payload.eventType })
     }
 
+    save(null)
     setSending(false)
     moved.current = true
     setSent(true)
@@ -168,15 +311,23 @@ export default function Contact() {
   const slide = reduce
     ? {}
     : {
-        initial: { opacity: 0, x: 24 },
+        initial: { opacity: 0, x: 16 },
         animate: { opacity: 1, x: 0 },
-        exit: { opacity: 0, x: -24 },
-        transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] },
+        exit: { opacity: 0, x: -16, transition: { duration: 0.15 } },
+        transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] },
       }
 
   // Service titles from admin data; a pre-filled value that isn't one of them still shows as a chip
   const titles = [...services.map((s) => s.title), 'Other']
   const serviceOptions = [...form.services.filter((s) => !titles.includes(s)), ...titles]
+  const field = (name, props) => ({
+    name,
+    value: form[name],
+    onChange: (v) => set(name, v),
+    error: errors[name],
+    ...props,
+  })
+  const dateField = (name, label, hint) => field(name, { label, hint, type: 'date', min: today() })
 
   return (
     <>
@@ -195,27 +346,21 @@ export default function Contact() {
             Call, message or fill the short form. We reply within 24 hours with a free quote.
           </p>
           <ul className="mt-9 grid gap-3 sm:grid-cols-3">
-            <QuickRoute icon={Phone} label="Call" value={contact.phone} href={`tel:+${contact.phoneRaw}`} mono />
-            <QuickRoute
-              icon={MessageCircle}
-              label="WhatsApp"
-              value="Chat now"
-              href={`https://wa.me/${contact.whatsapp}?text=Hi%20Neelam%20Films`}
-              external
-            />
-            <QuickRoute icon={Mail} label="Email" value={contact.email} href={`mailto:${contact.email}`} />
+            <QuickRoute icon={Phone} label="Call" value={contact.phone} href={telHref(contact)} mono />
+            <QuickRoute icon={MessageCircle} label="WhatsApp" value="Chat now" href={waHref(contact)} external />
+            <QuickRoute icon={Mail} label="Email" value={contact.email} href={mailHref(contact)} />
           </ul>
         </div>
       </section>
 
       <section className="px-5 py-16 md:px-8 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
-          {/* Guided form */}
-          <div>
+        <div className="mx-auto grid max-w-7xl items-start gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          {/* Guided form, in its own panel */}
+          <div className="min-w-0 rounded-[3px] border border-cream-300 bg-cream-50 p-5 sm:p-8 md:p-10">
             {sent ? (
-              <div role="status" className="border-t-2 border-primary-700 pt-8">
+              <div role="status">
                 <CheckCircle2 size={40} className="text-primary-700" aria-hidden="true" />
-                <h2 ref={headingRef} tabIndex={-1} className="mt-4 text-h2 outline-none">
+                <h2 ref={headingRef} tabIndex={-1} className="mt-4 font-title text-[1.75rem] font-semibold leading-tight outline-none">
                   Got it, {form.name.trim().split(' ')[0]}.
                 </h2>
                 <p className="mt-3 max-w-[48ch] text-body-lg text-ink-700">
@@ -225,20 +370,33 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit} noValidate aria-labelledby="form-step-title">
                 <Progress step={step} />
+                {/* Read out by screen readers: sending, and how many fields need fixing */}
+                <p role="status" className="sr-only">
+                  {sending
+                    ? 'Sending your enquiry…'
+                    : Object.values(errors).filter(Boolean).length
+                      ? `${Object.values(errors).filter(Boolean).length} field(s) need fixing.`
+                      : ''}
+                </p>
 
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.fieldset key={step} {...slide} className="mt-10 min-w-0">
+                  <motion.fieldset key={step} {...slide} className="mt-8 min-w-0">
                     <legend className="sr-only">
                       Step {step + 1} of 3: {STEPS[step]}
                     </legend>
-                    <h2 id="form-step-title" ref={headingRef} tabIndex={-1} className="text-h2 outline-none">
+                    <h2
+                      id="form-step-title"
+                      ref={headingRef}
+                      tabIndex={-1}
+                      className="font-title text-[1.5rem] font-semibold leading-tight tracking-normal outline-none md:text-[1.75rem]"
+                    >
                       {TITLES[step]}
                     </h2>
 
                     {step === 0 && (
-                      <div className="mt-7">
+                      <div className="mt-6">
                         <p id="services-hint" className="text-body text-ink-700">
-                          Pick one or more.
+                          Pick one or more. <Req />
                         </p>
                         <div
                           role="group"
@@ -247,7 +405,7 @@ export default function Contact() {
                           className="mt-4 flex flex-wrap gap-2.5"
                         >
                           {serviceOptions.map((title) => (
-                            <Chip key={title} on={form.services.includes(title)} onClick={() => toggleService(title)}>
+                            <Chip key={title} on={form.services.includes(title)} onClick={() => toggle('services', title)}>
                               {title}
                             </Chip>
                           ))}
@@ -257,134 +415,253 @@ export default function Contact() {
                     )}
 
                     {step === 1 && (
-                      <div className="mt-7 grid gap-6 sm:grid-cols-2">
-                        <Field
-                          label="Shoot or event date"
-                          hint="Leave empty if it isn't fixed yet."
-                          name="date"
-                          type="date"
-                          min={today()}
-                          value={form.date}
-                          onChange={(v) => set('date', v)}
-                          error={errors.date}
-                        />
-                        <Field
-                          label="City or venue"
-                          hint="Where the shoot or event happens."
-                          name="place"
-                          autoComplete="address-level2"
-                          placeholder="e.g. Noida, Pragati Maidan"
-                          value={form.place}
-                          onChange={(v) => set('place', v)}
-                        />
-                        <Field
-                          label="Duration or guests"
-                          name="scale"
-                          placeholder="e.g. 2 days, 300 guests"
-                          value={form.scale}
-                          onChange={(v) => set('scale', v)}
-                          className="sm:col-span-2"
-                        />
-                        <div className="sm:col-span-2">
-                          <p id="budget-label" className="text-[15px] font-semibold text-ink-950">
-                            Budget <span className="font-normal text-ink-700">(optional)</span>
-                          </p>
-                          <div role="group" aria-labelledby="budget-label" className="mt-3 flex flex-wrap gap-2.5">
-                            {BUDGETS.map((b) => (
-                              <Chip key={b} on={form.budget === b} onClick={() => set('budget', form.budget === b ? '' : b)}>
-                                {b}
+                      <div className="mt-6 space-y-8">
+                        {groups.map((g) => (
+                          <Group key={g} title={groups.length > 1 ? GROUP_TITLE[g] : null}>
+                            {g === 'studio' && (
+                              <>
+                                <p className="text-body text-ink-700 sm:col-span-2">
+                                  Sessions happen at our studio:{' '}
+                                  <ContactLink href={mapHref(contact)}>{contact.address}</ContactLink>
+                                </p>
+                                <Field {...dateField('studioDate', 'Session date')} />
+                                <Field
+                                  {...field('studioAmount', { maxLength: 60,
+                                    label: 'How many hours or songs?',
+                                    placeholder: 'e.g. 3 hours, 2 songs',
+                                  })}
+                                />
+                                <ChipGroup label="Time slot" className="sm:col-span-2">
+                                  {SLOTS.map((v) => (
+                                    <Chip key={v} on={form.studioSlot === v} onClick={() => set('studioSlot', form.studioSlot === v ? '' : v)}>
+                                      {v}
+                                    </Chip>
+                                  ))}
+                                </ChipGroup>
+                              </>
+                            )}
+
+                            {g === 'rental' && (
+                              <>
+                                <Field {...dateField('pickup', 'Pickup date')} />
+                                <Field {...field('returnDate', { label: 'Return date', type: 'date', min: form.pickup || today() })} />
+                                {gearCats.length > 0 && (
+                                  <div className="sm:col-span-2">
+                                    <ChipGroup label="Which equipment?" hint="Pick a category, then the items." scroll>
+                                      {gearCats.map((c) => (
+                                        <button
+                                          key={c}
+                                          type="button"
+                                          aria-pressed={c === cat}
+                                          onClick={() => setGearCat(c)}
+                                          className={`min-h-[44px] border-b-2 px-2 text-[15px] font-semibold transition-colors ${
+                                            c === cat ? 'border-primary-700 text-primary-700' : 'border-transparent text-ink-700 hover:text-ink-950'
+                                          }`}
+                                        >
+                                          {c}
+                                          {form.equipment.some((n) => equipment.find((e) => e.name === n)?.category === c) && (
+                                            <span className="ml-1 text-primary-700">
+                                              ·<span className="sr-only"> has picks</span>
+                                            </span>
+                                          )}
+                                        </button>
+                                      ))}
+                                    </ChipGroup>
+                                    <div role="group" aria-label={`${cat} items`} className="mt-3 flex flex-wrap gap-2.5">
+                                      {equipment
+                                        .filter((e) => e.category === cat)
+                                        .map((e) => (
+                                          <Chip key={e.id} on={form.equipment.includes(e.name)} onClick={() => toggle('equipment', e.name)}>
+                                            {e.name}
+                                          </Chip>
+                                        ))}
+                                    </div>
+                                    {form.equipment.length > 0 && (
+                                      <p className="mt-3 text-small text-ink-700">
+                                        Picked ({form.equipment.length}): {form.equipment.join(', ')}
+                                      </p>
+                                    )}
+                                  </div>
+                                )}
+                              </>
+                            )}
+
+                            {g === 'event' && (
+                              <>
+                                <Field {...dateField('eventDate', 'Event date', "Leave empty if it isn't fixed yet.")} />
+                                <Field
+                                  {...field('eventPlace', { maxLength: 120,
+                                    label: 'Venue or city',
+                                    placeholder: 'e.g. Noida, Pragati Maidan',
+                                    autoComplete: 'address-level2',
+                                  })}
+                                />
+                                <Field
+                                  {...field('eventScale', { maxLength: 80,
+                                    label: 'Guests or duration',
+                                    placeholder: 'e.g. 300 guests, 2 days',
+                                    className: 'sm:col-span-2',
+                                  })}
+                                />
+                                {form.services.some((t) => services.find((s) => s.title === t)?.id === 'live-streaming') && (
+                                  <ChipGroup label="Stream on which platforms?" className="sm:col-span-2">
+                                    {PLATFORMS.map((v) => (
+                                      <Chip key={v} on={form.platforms.includes(v)} onClick={() => toggle('platforms', v)}>
+                                        {v}
+                                      </Chip>
+                                    ))}
+                                  </ChipGroup>
+                                )}
+                              </>
+                            )}
+
+                            {g === 'production' && (
+                              <>
+                                <Field {...dateField('shootDate', 'First shoot day')} />
+                                <Field
+                                  {...field('shootEnd', {
+                                    label: 'Last shoot day',
+                                    hint: 'Same as the first for a one-day shoot.',
+                                    type: 'date',
+                                    min: form.shootDate || today(),
+                                  })}
+                                />
+                                <Field
+                                  {...field('shootPlace', { maxLength: 120,
+                                    label: 'Location',
+                                    placeholder: 'e.g. Gurugram office, outdoor in Delhi',
+                                    className: 'sm:col-span-2',
+                                  })}
+                                />
+                                <ChipGroup label="What are we making?" className="sm:col-span-2">
+                                  {KINDS.map((v) => (
+                                    <Chip key={v} on={form.shootKind.includes(v)} onClick={() => toggle('shootKind', v)}>
+                                      {v}
+                                    </Chip>
+                                  ))}
+                                </ChipGroup>
+                              </>
+                            )}
+
+                            {g === 'digital' && (
+                              <Field {...dateField('deadline', 'When should it go live?', 'An approximate date is fine.')} />
+                            )}
+
+                            {g === 'other' && (
+                              <>
+                                <Field {...dateField('otherDate', 'Date')} />
+                                <Field {...field('otherPlace', { maxLength: 120, label: 'City or venue' })} />
+                              </>
+                            )}
+                          </Group>
+                        ))}
+
+                        <Group title={groups.length > 1 ? 'Budget' : null}>
+                          <div className="sm:col-span-2">
+                            <label htmlFor="f-budget" className="block text-[15px] font-semibold text-ink-950">
+                              Approx budget <span className="font-normal text-ink-700">(optional)</span>
+                            </label>
+                            <div className="mt-2 flex flex-wrap items-center gap-3">
+                              <div className="flex w-full max-w-[16rem]">
+                                <span className="inline-flex items-center rounded-l-[3px] border border-r-0 border-ink-600/50 bg-cream-200 px-3 text-ink-900">
+                                  ₹
+                                </span>
+                                <input
+                                  id="f-budget"
+                                  inputMode="numeric"
+                                  autoComplete="off"
+                                  placeholder="e.g. 1,50,000"
+                                  aria-describedby={priced.length ? 'budget-rates' : undefined}
+                                  value={inr(form.budget)}
+                                  onChange={(e) => {
+                                    const digits = e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9)
+                                    setForm((f) => ({ ...f, budget: digits, budgetUnsure: !digits }))
+                                  }}
+                                  className={`${INPUT} rounded-l-none tabular-nums`}
+                                />
+                              </div>
+                              <Chip on={form.budgetUnsure} onClick={() => setForm((f) => ({ ...f, budget: '', budgetUnsure: true }))}>
+                                Not sure yet / Let’s discuss
                               </Chip>
-                            ))}
+                            </div>
+                            {priced.length > 0 && (
+                              <ul id="budget-rates" className="mt-3 space-y-1 text-small text-ink-700">
+                                {priced.map((s) => (
+                                  <li key={s.id}>
+                                    <span className="font-semibold text-ink-900">{s.title}:</span>{' '}
+                                    {s.pricing.map((p) => `${p.name} ${p.price} ${p.unit}`).join(' · ')}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
-                        </div>
+                        </Group>
                       </div>
                     )}
 
                     {step === 2 && (
-                      <div className="mt-7 grid gap-6 sm:grid-cols-2">
-                        <Field
-                          label="Your name"
-                          name="name"
-                          autoComplete="name"
-                          required
-                          value={form.name}
-                          onChange={(v) => set('name', v)}
-                          error={errors.name}
-                        />
-                        <Field
-                          label="Mobile number"
-                          name="phone"
-                          type="tel"
-                          inputMode="numeric"
-                          autoComplete="tel-national"
-                          prefix="+91"
-                          required
-                          placeholder="98765 43210"
-                          value={form.phone}
-                          onChange={(v) => set('phone', v.replace(/[^\d\s]/g, '').slice(0, 12))}
-                          error={errors.phone}
-                        />
-                        <div className="sm:col-span-2">
-                          <Toggle
-                            on={form.whatsapp}
-                            onChange={(v) => set('whatsapp', v)}
-                            label="Reply on WhatsApp"
-                            hint="We'll message this number instead of calling."
+                      <div className="mt-6">
+                        <Review rows={answers(form, groups)} onEdit={go} />
+                        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+                          <Field {...field('name', { label: 'Your name', maxLength: 80, autoComplete: 'name', required: true })} />
+                          <Field
+                            {...field('phone', {
+                              label: 'Mobile number',
+                              type: 'tel',
+                              inputMode: 'numeric',
+                              autoComplete: 'tel-national',
+                              prefix: '+91',
+                              required: true,
+                              placeholder: '98765 43210',
+                              // Pasted "+91 98765 43210" or "098765 43210": keep the last 10 digits
+                              onChange: (v) => {
+                                const d = v.replace(/\D/g, '').replace(/^0/, '').slice(0, 12)
+                                set('phone', d.length > 10 && d.startsWith('91') ? d.slice(2) : d)
+                              },
+                            })}
+                          />
+                          <div className="sm:col-span-2">
+                            <Toggle
+                              on={form.whatsapp}
+                              onChange={(v) => set('whatsapp', v)}
+                              label="Reply on WhatsApp"
+                              hint="We'll message this number instead of calling."
+                            />
+                          </div>
+                          <Field {...field('email', { label: 'Email', maxLength: 120, optional: true, type: 'email', autoComplete: 'email' })} />
+                          <Field
+                            {...field('link', { label: 'Reference link', maxLength: 300, optional: true, type: 'url', placeholder: 'https://' })}
+                          />
+                          <Field
+                            {...field('message', { maxLength: 1000,
+                              label: 'Anything else',
+                              optional: true,
+                              multiline: true,
+                              placeholder: 'Brief, references, timings…',
+                              className: 'sm:col-span-2',
+                            })}
                           />
                         </div>
-                        <Field
-                          label="Email"
-                          optional
-                          name="email"
-                          type="email"
-                          autoComplete="email"
-                          value={form.email}
-                          onChange={(v) => set('email', v)}
-                          error={errors.email}
-                        />
-                        <Field
-                          label="Reference link"
-                          optional
-                          name="link"
-                          type="url"
-                          placeholder="https://"
-                          value={form.link}
-                          onChange={(v) => set('link', v)}
-                          error={errors.link}
-                        />
-                        <Field
-                          label="Anything else"
-                          optional
-                          name="message"
-                          multiline
-                          placeholder="Brief, references, timings…"
-                          value={form.message}
-                          onChange={(v) => set('message', v)}
-                          className="sm:col-span-2"
-                        />
                       </div>
                     )}
                   </motion.fieldset>
                 </AnimatePresence>
 
-                <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-cream-300 pt-6">
-                  {step > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setErrors({})
-                        go(step - 1)
-                      }}
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-[3px] px-4 text-[15px] font-semibold text-ink-900 transition hover:text-primary-700"
-                    >
-                      <ArrowLeft size={18} aria-hidden="true" />
-                      Back
-                    </button>
-                  )}
+                <div className="mt-10 flex items-center gap-3 border-t border-cream-300 pt-6">
+                  <button
+                    type="button"
+                    disabled={step === 0}
+                    onClick={() => go(step - 1)}
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-[3px] border border-ink-600/50 bg-white px-5 text-[15px] font-semibold text-ink-900 transition-[color,border-color,transform] duration-150 hover:border-ink-900 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100"
+                  >
+                    <ArrowLeft size={18} aria-hidden="true" />
+                    Back
+                  </button>
                   <button
                     type="submit"
                     disabled={sending}
-                    className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-[3px] bg-primary-700 px-7 text-[15px] font-semibold text-bone transition hover:bg-primary-800 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-70"
+                    aria-busy={sending || undefined}
+                    className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-[3px] bg-primary-700 px-7 text-[15px] font-semibold text-bone transition-[background-color,transform] duration-150 hover:bg-primary-800 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {step < 2 ? (
                       <>
@@ -404,30 +681,25 @@ export default function Contact() {
 
           {/* Plain contact details */}
           <aside>
-            <h2 className="text-h2">Studio &amp; office</h2>
+            <h2 className="font-title text-[1.5rem] font-semibold leading-tight tracking-normal md:text-[1.75rem]">Studio &amp; office</h2>
             <dl className="mt-8 divide-y divide-cream-300 border-y border-cream-300">
               <Info icon={Phone} label="Phone">
-                <a href={`tel:+${contact.phoneRaw}`} className="font-data hover:text-primary-700">
+                <ContactLink href={telHref(contact)} className="font-data">
                   {contact.phone}
-                </a>
+                </ContactLink>
               </Info>
               <Info icon={MessageCircle} label="WhatsApp">
-                <a
-                  href={`https://wa.me/${contact.whatsapp}?text=Hi%20Neelam%20Films`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-cream-300 underline-offset-4 hover:text-primary-700"
-                >
-                  Chat on WhatsApp
-                </a>
+                <ContactLink href={waHref(contact)}>Chat on WhatsApp</ContactLink>
               </Info>
               <Info icon={Mail} label="Email">
-                <a href={`mailto:${contact.email}`} className="break-all hover:text-primary-700">
+                <ContactLink href={mailHref(contact)} className="break-all">
                   {contact.email}
-                </a>
+                </ContactLink>
               </Info>
               <Info icon={MapPin} label="Address">
-                <span className="font-data text-small">{contact.address}</span>
+                <ContactLink href={mapHref(contact)} className="font-data text-small [text-wrap:pretty]">
+                  {contact.address}
+                </ContactLink>
               </Info>
               <Info icon={Clock} label="Hours">
                 <span className="font-data text-small">{contact.hours}</span>
@@ -440,22 +712,21 @@ export default function Contact() {
                 <iframe
                   title="Neelam Films on Google Maps"
                   src={contact.mapEmbed}
-                  className="block aspect-[4/3] w-full border border-cream-300"
+                  className="block aspect-[4/3] w-full rounded-[3px] border border-cream-300"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                {contact.mapLink && (
-                  <a
-                    href={contact.mapLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-primary-700 hover:text-primary-800"
-                  >
-                    <MapPin size={18} aria-hidden="true" />
-                    Get directions
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                )}
+                <a
+                  href={mapHref(contact)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-primary-700 underline-offset-4 hover:text-primary-800 hover:underline"
+                >
+                  <MapPin size={18} aria-hidden="true" />
+                  Get directions
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                  <span className="sr-only"> (opens Google Maps in a new tab)</span>
+                </a>
               </div>
             )}
           </aside>
@@ -467,6 +738,16 @@ export default function Contact() {
   )
 }
 
+// Fields: white fill, a visible 1px border, 48px tall, 2px burgundy ring on focus
+const INPUT =
+  'w-full min-w-0 rounded-[3px] border border-ink-600/50 bg-white px-4 text-body text-ink-950 outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-600 focus:border-primary-700 focus:ring-2 focus:ring-primary-700 min-h-[48px]'
+
+const Req = () => (
+  <span className="text-small font-normal text-ink-700">
+    <span aria-hidden="true" className="text-[#b3261e]">*</span> required
+  </span>
+)
+
 function QuickRoute({ icon: Icon, label, value, href, external, mono }) {
   return (
     <li>
@@ -474,18 +755,18 @@ function QuickRoute({ icon: Icon, label, value, href, external, mono }) {
         href={href}
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}
-        className="group flex min-h-[72px] items-center gap-4 border border-bone/20 px-5 py-4 transition hover:border-gold-400 hover:bg-bone/5"
+        className="group flex min-h-[72px] items-center gap-4 rounded-[3px] border border-bone/20 px-5 py-4 transition-colors hover:border-gold-400 hover:bg-bone/5"
       >
         <Icon size={22} aria-hidden="true" className="shrink-0 text-gold-400" />
         <span className="min-w-0">
           <span className="block text-[15px] font-semibold text-bone">{label}</span>
           <span className={`block truncate text-small text-cream-200 ${mono ? 'font-data' : ''}`}>{value}</span>
         </span>
-        <ArrowRight
-          size={18}
-          aria-hidden="true"
-          className="ml-auto shrink-0 text-cream-200 transition-transform group-hover:translate-x-1"
-        />
+        {external ? (
+          <ArrowUpRight size={18} aria-hidden="true" className="ml-auto shrink-0 text-cream-200" />
+        ) : (
+          <ArrowRight size={18} aria-hidden="true" className="ml-auto shrink-0 text-cream-200 transition-transform group-hover:translate-x-1" />
+        )}
       </a>
     </li>
   )
@@ -493,24 +774,82 @@ function QuickRoute({ icon: Icon, label, value, href, external, mono }) {
 
 function Progress({ step }) {
   return (
-    <ol className="grid grid-cols-3 gap-2" aria-label="Form progress">
-      {STEPS.map((label, i) => (
-        <li key={label} aria-current={i === step ? 'step' : undefined}>
-          <span className={`block h-1 ${i <= step ? 'bg-primary-700' : 'bg-cream-300'}`} />
-          <span
-            className={`mt-2.5 block text-small leading-snug ${i === step ? 'font-semibold text-ink-950' : 'text-ink-700'}`}
-          >
-            {i < step ? (
-              <Check size={14} aria-hidden="true" className="-mt-0.5 mr-1 inline text-primary-700" />
-            ) : (
-              <span className="mr-1 tabular-nums">{i + 1}.</span>
-            )}
-            {label}
-            {i < step && <span className="sr-only"> (done)</span>}
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div>
+      <p className="flex items-baseline justify-between text-small text-ink-700">
+        <span className="font-semibold text-ink-950">
+          Step {step + 1} of {STEPS.length}
+        </span>
+        <span>{STEPS[step]}</span>
+      </p>
+      <div
+        role="progressbar"
+        aria-label="Form progress"
+        aria-valuemin={1}
+        aria-valuemax={STEPS.length}
+        aria-valuenow={step + 1}
+        className="mt-3 h-1 overflow-hidden rounded-[3px] bg-cream-300"
+      >
+        <div
+          className="h-full origin-left bg-primary-700 transition-transform duration-300 ease-out motion-reduce:transition-none"
+          style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }}
+        />
+      </div>
+    </div>
+  )
+}
+
+function Group({ title, children }) {
+  return (
+    <div className={title ? 'border-t border-cream-300 pt-6 first:border-t-0 first:pt-0' : ''}>
+      {title && <h3 className="mb-4 font-title text-[1.125rem] font-semibold tracking-normal text-ink-950">{title}</h3>}
+      <div className="grid gap-6 sm:grid-cols-2">{children}</div>
+    </div>
+  )
+}
+
+function ChipGroup({ label, hint, scroll, className = '', children }) {
+  const id = `cg-${label.replace(/\W+/g, '-').toLowerCase()}`
+  return (
+    <div className={className}>
+      <p id={id} className="text-[15px] font-semibold text-ink-950">
+        {label} {!hint && <span className="font-normal text-ink-700">(optional)</span>}
+      </p>
+      {hint && <p className="mt-0.5 text-small text-ink-700">{hint}</p>}
+      <div
+        role="group"
+        aria-labelledby={id}
+        className={`mt-3 flex gap-2.5 ${scroll ? '-mx-1 overflow-x-auto whitespace-nowrap px-1 [scrollbar-width:thin] sm:flex-wrap' : 'flex-wrap'}`}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function Review({ rows, onEdit }) {
+  return (
+    <div className="rounded-[3px] border border-cream-300 bg-white p-4 sm:p-5">
+      <h3 className="font-title text-[1rem] font-semibold tracking-normal text-ink-950">You chose</h3>
+      <dl className="mt-2 divide-y divide-cream-300">
+        {rows.map((r) => (
+          <div key={r.label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 py-2 text-[15px] sm:grid-cols-[8rem_1fr_auto]">
+            <dt className="text-ink-700">{r.label}</dt>
+            <dd className="col-span-2 row-start-2 min-w-0 break-words text-ink-950 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+              {r.value}
+            </dd>
+            <dd className="col-start-2 row-start-1 sm:col-start-3">
+              <button
+                type="button"
+                onClick={() => onEdit(r.step)}
+                className="min-h-[44px] px-1 text-small font-semibold text-primary-700 underline-offset-4 hover:underline"
+              >
+                Edit<span className="sr-only"> {r.label.toLowerCase()}</span>
+              </button>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }
 
@@ -520,8 +859,8 @@ function Chip({ on, onClick, children }) {
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-[15px] font-medium transition ${
-        on ? 'border-primary-700 bg-primary-700 text-bone' : 'border-cream-300 bg-cream-50 text-ink-900 hover:border-primary-700'
+      className={`inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border px-4 text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${
+        on ? 'border-primary-700 bg-primary-700 text-bone' : 'border-ink-600/50 bg-white text-ink-900 hover:border-primary-700'
       }`}
     >
       {on && <Check size={16} aria-hidden="true" />}
@@ -544,9 +883,7 @@ function Toggle({ on, onChange, label, hint }) {
       >
         <span className={`relative block h-7 w-12 rounded-full transition-colors ${on ? 'bg-[#1c8a4a]' : 'bg-ink-600'}`}>
           <span
-            className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
-              on ? 'translate-x-5' : ''
-            }`}
+            className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-5' : ''}`}
           />
         </span>
       </button>
@@ -563,9 +900,6 @@ function Toggle({ on, onChange, label, hint }) {
 function Field({ label, name, value, onChange, error, hint, optional, required, multiline, prefix, className = '', ...rest }) {
   const id = `f-${name}`
   const describedBy = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(' ') || undefined
-  const base = `w-full min-w-0 border bg-cream-50 px-4 text-body text-ink-950 outline-none transition placeholder:text-ink-600 focus:border-primary-700 focus:ring-2 focus:ring-primary-700/20 ${
-    error ? 'border-primary-700' : 'border-cream-300'
-  }`
   const props = {
     id,
     name,
@@ -576,10 +910,18 @@ function Field({ label, name, value, onChange, error, hint, optional, required, 
     'aria-required': required || undefined,
     ...rest,
   }
+  const cls = `${INPUT} ${error ? '!border-[#b3261e]' : ''} ${prefix ? 'rounded-l-none' : ''}`
   return (
     <div className={className}>
       <label htmlFor={id} className="block text-[15px] font-semibold text-ink-950">
-        {label} {optional && <span className="font-normal text-ink-700">(optional)</span>}
+        {label}{' '}
+        {required && (
+          <span className="font-normal">
+            <span aria-hidden="true" className="text-[#b3261e]">*</span>
+            <span className="sr-only">(required)</span>
+          </span>
+        )}
+        {optional && <span className="font-normal text-ink-700">(optional)</span>}
       </label>
       {hint && (
         <p id={`${id}-hint`} className="mt-0.5 text-small text-ink-700">
@@ -588,11 +930,11 @@ function Field({ label, name, value, onChange, error, hint, optional, required, 
       )}
       <div className="mt-2 flex">
         {prefix && (
-          <span className="inline-flex items-center border border-r-0 border-cream-300 bg-cream-200 px-3 font-data text-ink-900">
+          <span className="inline-flex items-center rounded-l-[3px] border border-r-0 border-ink-600/50 bg-cream-200 px-3 font-data text-ink-900">
             {prefix}
           </span>
         )}
-        {multiline ? <textarea rows={4} className={`${base} py-3`} {...props} /> : <input className={`${base} min-h-[48px]`} {...props} />}
+        {multiline ? <textarea rows={4} className={`${cls} py-3`} {...props} /> : <input className={cls} {...props} />}
       </div>
       <ErrorText id={`${id}-err`} msg={error} />
     </div>
@@ -602,7 +944,8 @@ function Field({ label, name, value, onChange, error, hint, optional, required, 
 function ErrorText({ id, msg }) {
   if (!msg) return null
   return (
-    <p id={id} role="alert" className="mt-2 text-small font-medium text-primary-700">
+    <p id={id} role="alert" tabIndex={-1} className="mt-2 flex items-start gap-1.5 text-small font-medium text-[#b3261e] outline-none">
+      <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
       {msg}
     </p>
   )

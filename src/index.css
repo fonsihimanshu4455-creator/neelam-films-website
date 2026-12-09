@@ -49,6 +49,10 @@
     outline: 2px solid #7a0e2c;
     outline-offset: 3px;
   }
+  /* Burgundy disappears on Ink: dark sections get a gold ring */
+  :is(.bg-ink-950, .bg-ink-900, .bg-night-900, .bg-night-800, .bg-night-700) :focus-visible {
+    outline-color: #d4a24b;
+  }
 }
 
 html {

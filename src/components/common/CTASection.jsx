@@ -1,5 +1,6 @@
 import { Phone } from 'lucide-react'
 import { useData } from '../../context/DataContext'
+import { telHref, waHref } from '../../lib/contactLinks'
 import Button from './Button'
 
 /**
@@ -25,7 +26,7 @@ export default function CTASection({
 
         <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">
           <a
-            href={`tel:+${contact.phoneRaw}`}
+            href={telHref(contact)}
             className="inline-flex items-center gap-3 font-data text-[clamp(1.5rem,2.6vw,2.25rem)] text-bone underline decoration-bone/40 underline-offset-8 transition-colors hover:decoration-bone"
           >
             <Phone size={24} aria-hidden="true" />
@@ -33,7 +34,7 @@ export default function CTASection({
           </a>
           <div className="flex flex-wrap gap-3">
             <Button to="/contact" variant="white">Get a quote</Button>
-            <Button href={`https://wa.me/${contact.whatsapp}?text=Hi%20Neelam%20Films`} variant="dark">
+            <Button href={waHref(contact)} variant="dark">
               WhatsApp us
             </Button>
           </div>
