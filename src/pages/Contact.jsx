@@ -44,24 +44,29 @@ const STORE = 'nf_contact_form'
 // Which step-2 questions each service gets, by service id (services.json)
 const GROUP_OF = {
   'recording-studio': 'studio',
-  podcast: 'studio',
+  podcast: 'podcast',
   'equipment-rental': 'rental',
   'live-events': 'event',
   'live-streaming': 'event',
   production: 'production',
-  'web-development': 'digital',
-  'app-development': 'digital',
-  'digital-growth': 'digital',
+  'web-development': 'web',
+  'app-development': 'web',
+  'digital-growth': 'growth',
 }
 const GROUP_TITLE = {
-  studio: 'Studio session',
+  studio: 'Recording session',
+  podcast: 'Podcast session',
   rental: 'Equipment rental',
   event: 'Event',
   production: 'Shoot',
-  digital: 'Website, app or digital',
+  web: 'Website or app',
+  growth: 'Digital growth',
   other: 'Date and place',
 }
 const SLOTS = ['Morning', 'Afternoon', 'Evening']
+const MIC_PEOPLE = ['1', '2', '3', '4+']
+// Offers that are booked as their own services, so they are not repeated as Digital Growth help
+const OWN_SERVICES = ['Website Development', 'App Development']
 const PLATFORMS = ['YouTube', 'Facebook', 'Instagram', 'Zoom', 'Other']
 const KINDS = ['Ad film', 'Corporate film', 'Music video', 'Short film']
 
@@ -70,6 +75,11 @@ const INITIAL = {
   studioDate: '',
   studioSlot: '',
   studioAmount: '',
+  podDate: '',
+  podSlot: '',
+  podEpisodes: '',
+  podPeople: '',
+  podNeeds: [],
   pickup: '',
   returnDate: '',
   equipment: [],
@@ -82,6 +92,8 @@ const INITIAL = {
   shootPlace: '',
   shootKind: [],
   deadline: '',
+  growthNeeds: [],
+  growthStart: '',
   otherDate: '',
   otherPlace: '',
   budget: '',
@@ -139,7 +151,9 @@ function validate(step, f, groups) {
       rental: ['pickup', 'returnDate'],
       event: ['eventDate'],
       production: ['shootDate', 'shootEnd'],
-      digital: ['deadline'],
+      podcast: ['podDate'],
+      web: ['deadline'],
+      growth: ['growthStart'],
       other: ['otherDate'],
     }
     groups.flatMap((g) => shown[g]).forEach((k) => {
@@ -169,6 +183,11 @@ function answers(f, groups) {
     has('studio') && { step: 1, label: 'Studio date', value: nice(f.studioDate) },
     has('studio') && { step: 1, label: 'Time slot', value: f.studioSlot },
     has('studio') && { step: 1, label: 'Hours or songs', value: f.studioAmount },
+    has('podcast') && { step: 1, label: 'Podcast date', value: nice(f.podDate) },
+    has('podcast') && { step: 1, label: 'Podcast time slot', value: f.podSlot },
+    has('podcast') && { step: 1, label: 'Episodes', value: f.podEpisodes },
+    has('podcast') && { step: 1, label: 'People on mic', value: f.podPeople },
+    has('podcast') && { step: 1, label: 'Podcast needs', value: list(f.podNeeds) },
     has('rental') && { step: 1, label: 'Rental', value: range(f.pickup, f.returnDate) },
     has('rental') && { step: 1, label: 'Equipment', value: list(f.equipment) },
     has('event') && { step: 1, label: 'Event date', value: nice(f.eventDate) },
@@ -178,7 +197,9 @@ function answers(f, groups) {
     has('production') && { step: 1, label: 'Shoot dates', value: range(f.shootDate, f.shootEnd) },
     has('production') && { step: 1, label: 'Location', value: f.shootPlace },
     has('production') && { step: 1, label: 'Making', value: list(f.shootKind) },
-    has('digital') && { step: 1, label: 'Live by', value: nice(f.deadline) },
+    has('web') && { step: 1, label: 'Live by', value: nice(f.deadline) },
+    has('growth') && { step: 1, label: 'Help with', value: list(f.growthNeeds) },
+    has('growth') && { step: 1, label: 'Start by', value: nice(f.growthStart) },
     has('other') && { step: 1, label: 'Date', value: nice(f.otherDate) },
     has('other') && { step: 1, label: 'Place', value: f.otherPlace },
     { step: 1, label: 'Budget', value: f.budget ? `₹${inr(f.budget)}` : "Not sure yet / let's discuss" },
@@ -239,6 +260,12 @@ export default function Contact() {
       el.focus()
     }
   }
+  // The confirmation replaces a long form, so bring it on screen and focus it
+  const sentRef = (el) => {
+    if (!el) return
+    el.focus({ preventScroll: true })
+    el.parentElement.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
+  }
   const go = (n) => {
     moved.current = true
     setErrors({})
@@ -255,6 +282,7 @@ export default function Contact() {
   const priced = form.services
     .map((t) => services.find((s) => s.title === t))
     .filter((s) => s?.pricing?.length)
+  const offersOf = (id) => (services.find((x) => x.id === id)?.offers || []).map((o) => o.title).filter(Boolean)
   const gearCats = [...new Set(equipment.map((e) => e.category))]
   const cat = gearCat || gearCats[0]
 
@@ -306,7 +334,7 @@ export default function Contact() {
     moved.current = true
     setSent(true)
     // Then the thank-you page (this URL is tracked as a lead in Google Ads)
-    setTimeout(() => navigate('/thank-you'), 1400)
+    setTimeout(() => navigate('/thank-you'), 3000)
   }
 
   const slide = reduce
@@ -361,7 +389,7 @@ export default function Contact() {
             {sent ? (
               <div role="status">
                 <CheckCircle2 size={40} className="text-primary-700" aria-hidden="true" />
-                <h2 ref={headingRef} tabIndex={-1} className="mt-4 font-title text-[1.75rem] font-semibold leading-tight outline-none">
+                <h2 ref={sentRef} tabIndex={-1} className="mt-4 font-title text-[1.75rem] font-semibold leading-tight outline-none">
                   Got it, {form.name.trim().split(' ')[0]}.
                 </h2>
                 <p className="mt-3 max-w-[48ch] text-body-lg text-ink-700">
@@ -435,6 +463,45 @@ export default function Contact() {
                                 <ChipGroup label="Time slot" className="sm:col-span-2">
                                   {SLOTS.map((v) => (
                                     <Chip key={v} on={form.studioSlot === v} onClick={() => set('studioSlot', form.studioSlot === v ? '' : v)}>
+                                      {v}
+                                    </Chip>
+                                  ))}
+                                </ChipGroup>
+                              </>
+                            )}
+
+                            {g === 'podcast' && (
+                              <>
+                                {!groups.includes('studio') && (
+                                  <p className="text-body text-ink-700 sm:col-span-2">
+                                    Podcasts are recorded at our studio:{' '}
+                                    <ContactLink href={mapHref(contact)}>{contact.address}</ContactLink>
+                                  </p>
+                                )}
+                                <Field {...dateField('podDate', 'Which day do you want to record the podcast?', "Leave empty if you're not sure yet.")} />
+                                <Field
+                                  {...field('podEpisodes', { maxLength: 60,
+                                    label: 'How many episodes?',
+                                    placeholder: 'e.g. 4 episodes, about 1 hour each',
+                                  })}
+                                />
+                                <ChipGroup label="People on mic" className="sm:col-span-2">
+                                  {MIC_PEOPLE.map((v) => (
+                                    <Chip key={v} on={form.podPeople === v} onClick={() => set('podPeople', form.podPeople === v ? '' : v)}>
+                                      {v}
+                                    </Chip>
+                                  ))}
+                                </ChipGroup>
+                                <ChipGroup label="What do you need?" className="sm:col-span-2">
+                                  {offersOf('podcast').map((v) => (
+                                    <Chip key={v} on={form.podNeeds.includes(v)} onClick={() => toggle('podNeeds', v)}>
+                                      {v}
+                                    </Chip>
+                                  ))}
+                                </ChipGroup>
+                                <ChipGroup label="Time slot" name="podcast-slot" className="sm:col-span-2">
+                                  {SLOTS.map((v) => (
+                                    <Chip key={v} on={form.podSlot === v} onClick={() => set('podSlot', form.podSlot === v ? '' : v)}>
                                       {v}
                                     </Chip>
                                   ))}
@@ -544,8 +611,23 @@ export default function Contact() {
                               </>
                             )}
 
-                            {g === 'digital' && (
-                              <Field {...dateField('deadline', 'By when should the website or app go live?', "An approximate date is fine. Leave empty if there's no deadline.")} />
+                            {g === 'web' && (
+                              <Field {...dateField('deadline', 'By when should your website or app go live?', "An approximate date is fine. Leave empty if there's no deadline.")} />
+                            )}
+
+                            {g === 'growth' && (
+                              <>
+                                <ChipGroup label="What do you want help with?" className="sm:col-span-2">
+                                  {offersOf('digital-growth')
+                                    .filter((v) => !OWN_SERVICES.includes(v))
+                                    .map((v) => (
+                                      <Chip key={v} on={form.growthNeeds.includes(v)} onClick={() => toggle('growthNeeds', v)}>
+                                        {v}
+                                      </Chip>
+                                    ))}
+                                </ChipGroup>
+                                <Field {...dateField('growthStart', 'When do you want to start?', "Leave empty if you're not sure yet.")} />
+                              </>
                             )}
 
                             {g === 'other' && (
@@ -812,8 +894,8 @@ function Group({ title, children }) {
   )
 }
 
-function ChipGroup({ label, hint, scroll, className = '', children }) {
-  const id = `cg-${label.replace(/\W+/g, '-').toLowerCase()}`
+function ChipGroup({ label, name, hint, scroll, className = '', children }) {
+  const id = `cg-${(name || label).replace(/\W+/g, '-').toLowerCase()}`
   return (
     <div className={className}>
       <p id={id} className="text-[15px] font-semibold text-ink-950">
