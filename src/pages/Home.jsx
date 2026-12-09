@@ -49,7 +49,7 @@ export default function Home() {
       <Stats />
       <Testimonials />
       <Faq faqs={FAQS} />
-      <CTASection />
+      <CTASection beam />
     </>
   )
 }

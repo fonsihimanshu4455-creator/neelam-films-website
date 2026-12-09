@@ -658,23 +658,27 @@ export default function Contact() {
                     <ArrowLeft size={18} aria-hidden="true" />
                     Back
                   </button>
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    aria-busy={sending || undefined}
-                    className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-[3px] bg-primary-700 px-7 text-[15px] font-semibold text-bone transition-[background-color,transform] duration-150 hover:bg-primary-800 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70"
-                  >
-                    {step < 2 ? (
-                      <>
-                        Next
-                        <ArrowRight size={18} aria-hidden="true" />
-                      </>
-                    ) : sending ? (
-                      'Sending…'
-                    ) : (
-                      'Send enquiry'
-                    )}
-                  </button>
+                  {step < 2 ? (
+                    <button
+                      type="submit"
+                      className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-[3px] bg-primary-700 px-7 text-[15px] font-semibold text-bone transition-[background-color,transform] duration-150 hover:bg-primary-800 active:scale-[0.97]"
+                    >
+                      Next
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <button type="submit" disabled={sending} aria-busy={sending} className="nf-send-btn ml-auto">
+                      <div className="svg-wrapper-1" aria-hidden="true">
+                        <div className="svg-wrapper">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor" d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z" />
+                          </svg>
+                        </div>
+                      </div>
+                      <span>{sending ? 'Sending…' : 'Send enquiry'}</span>
+                    </button>
+                  )}
                 </div>
               </form>
             )}
