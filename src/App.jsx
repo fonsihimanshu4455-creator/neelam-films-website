@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import { DataProvider } from './context/DataContext'
@@ -6,32 +7,33 @@ import { AuthProvider } from './context/AuthContext'
 import ScrollToTop from './components/common/ScrollToTop'
 import ErrorBoundary from './components/common/ErrorBoundary'
 import Layout from './components/layout/Layout'
-import ProtectedRoute from './components/admin/ProtectedRoute'
-import AdminLayout from './components/admin/AdminLayout'
+const ProtectedRoute = lazy(() => import('./components/admin/ProtectedRoute'))
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'))
 
 // Public pages
+// Home is the main landing page: keep it in the first bundle (no extra round trip)
 import Home from './pages/Home'
-import About from './pages/About'
-import ServicePage from './pages/ServicePage'
-import Contact from './pages/Contact'
-import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
-import ThankYou from './pages/ThankYou'
-import Portfolio from './pages/Portfolio'
-import NotFound from './pages/NotFound'
+const About = lazy(() => import('./pages/About'))
+const ServicePage = lazy(() => import('./pages/ServicePage'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Blog = lazy(() => import('./pages/Blog'))
+const BlogPost = lazy(() => import('./pages/BlogPost'))
+const ThankYou = lazy(() => import('./pages/ThankYou'))
+const Portfolio = lazy(() => import('./pages/Portfolio'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 // Admin pages
-import AdminLogin from './pages/admin/AdminLogin'
-import Dashboard from './pages/admin/Dashboard'
-import HeroEditor from './pages/admin/HeroEditor'
-import ServicesEditor from './pages/admin/ServicesEditor'
-import PortfolioEditor from './pages/admin/PortfolioEditor'
-import ClientsEditor from './pages/admin/ClientsEditor'
-import TestimonialsEditor from './pages/admin/TestimonialsEditor'
-import EquipmentEditor from './pages/admin/EquipmentEditor'
-import ContactEditor from './pages/admin/ContactEditor'
-import AboutEditor from './pages/admin/AboutEditor'
-import SettingsEditor from './pages/admin/SettingsEditor'
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
+const Dashboard = lazy(() => import('./pages/admin/Dashboard'))
+const HeroEditor = lazy(() => import('./pages/admin/HeroEditor'))
+const ServicesEditor = lazy(() => import('./pages/admin/ServicesEditor'))
+const PortfolioEditor = lazy(() => import('./pages/admin/PortfolioEditor'))
+const ClientsEditor = lazy(() => import('./pages/admin/ClientsEditor'))
+const TestimonialsEditor = lazy(() => import('./pages/admin/TestimonialsEditor'))
+const EquipmentEditor = lazy(() => import('./pages/admin/EquipmentEditor'))
+const ContactEditor = lazy(() => import('./pages/admin/ContactEditor'))
+const AboutEditor = lazy(() => import('./pages/admin/AboutEditor'))
+const SettingsEditor = lazy(() => import('./pages/admin/SettingsEditor'))
 
 export default function App() {
   return (
@@ -40,6 +42,8 @@ export default function App() {
         <BrowserRouter>
           <ScrollToTop />
           <ErrorBoundary>
+          {/* Pages load as separate chunks; the bone fallback matches the page background */}
+          <Suspense fallback={<div className="min-h-screen bg-bone" />}>
           <Routes>
             {/* Public site */}
             <Route element={<Layout />}>
@@ -86,6 +90,7 @@ export default function App() {
               <Route path="/admin/settings" element={<SettingsEditor />} />
             </Route>
           </Routes>
+          </Suspense>
           </ErrorBoundary>
         </BrowserRouter>
       </AuthProvider>

@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
@@ -20,7 +21,10 @@ export default function Layout() {
       <Navbar />
       <main className="flex-1">
         <div key={location.pathname} className="page-fade">
-          <Outlet />
+          {/* Page chunks load here, so the navbar and footer stay put while they arrive */}
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
       <Footer />

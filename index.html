@@ -106,19 +106,23 @@
       content="30+ years of premium production & live events in Delhi. Trusted by leading brands."
     />
 
+    <link rel="preconnect" href="https://i.ytimg.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Only the axes/weights the type roles use: Archivo variable (width + weight), Instrument Serif roman + italic, Plex Mono 400 -->
+    <!-- Loaded without blocking the first paint; metric-matched fallbacks cover the swap -->
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
 
     <!-- Instant branded loading screen (shows on every refresh, before JS loads) -->
     <style>
       #app-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
         background:#f3eee7;
-        transition:opacity .55s ease,visibility .55s ease}
+        transition:opacity .3s ease,visibility .3s ease}
       #app-loader.hide{opacity:0;visibility:hidden}
       #app-loader .al-inner{display:flex;flex-direction:column;align-items:center;gap:24px}
       #app-loader .al-logo{height:112px;width:auto;display:block}
@@ -127,7 +131,7 @@
   <body>
     <div id="app-loader">
       <div class="al-inner">
-        <img src="/logo.png" alt="Neelam Films" class="al-logo" />
+        <img src="/logo.webp" alt="Neelam Films" class="al-logo" width="112" height="112" />
       </div>
     </div>
     <div id="root"></div>

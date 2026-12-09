@@ -15,7 +15,18 @@ const GROUPS = [
 function Frame({ src, alt, className = '' }) {
   return (
     <div className={`relative overflow-hidden bg-ink-950 ${className}`}>
-      {src && <img src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+      {src && (
+        <img
+          src={src}
+          // Bundled service photos also ship a 640px copy for phones; admin-set URLs are used as given
+          srcSet={/^\/services\/[a-z-]+\.webp$/.test(src) ? `${src.replace('.webp', '-640.webp')} 640w, ${src} 1280w` : undefined}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
     </div>
   )
 }

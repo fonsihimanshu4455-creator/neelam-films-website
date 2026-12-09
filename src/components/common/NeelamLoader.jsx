@@ -36,7 +36,7 @@ export default function NeelamLoader() {
         >
           <div className="flex flex-col items-center gap-6">
             <motion.img
-              src="/logo.png"
+              src="/logo.webp"
               alt="Neelam Films"
               className="h-20 w-auto"
               style={{ filter: 'drop-shadow(0 8px 20px rgba(122,14,44,.18))' }}

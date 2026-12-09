@@ -6,7 +6,9 @@ import { Link } from 'react-router-dom'
 export default function Logo({ className = 'h-[74px] w-auto', to = '/' }) {
   const img = (
     <img
-      src="/logo.png"
+      src="/logo.webp"
+      width="168"
+      height="168"
       alt="Neelam Films — Production House & Live Events"
       className={className}
     />

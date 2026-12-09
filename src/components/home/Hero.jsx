@@ -6,8 +6,8 @@ import Button from '../common/Button'
 import VideoModal from '../common/VideoModal'
 
 // Letterbox opens, footage runs alone, then the words come in.
-const BARS = 1.0
-const WORDS_AFTER = 1.5
+const BARS = 0.8
+const WORDS_AFTER = 0.75
 const EASE = [0.16, 1, 0.3, 1]
 
 /** Camera-style running timecode (25 fps), counted from page load. */
@@ -37,7 +37,21 @@ export default function Hero() {
   const vid = hero.videoId
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
-  const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${vid}/maxresdefault.jpg`)
+  const [poster, setPoster] = useState(`https://i.ytimg.com/vi_webp/${vid}/maxresdefault.webp`)
+  // The YouTube player is ~1 MB of script: mount it only after the page has
+  // loaded and the opening has played, and never on data-saver connections.
+  const [showVideo, setShowVideo] = useState(false)
+  useEffect(() => {
+    if (reduce || navigator.connection?.saveData) return
+    let t
+    const start = () => (t = setTimeout(() => setShowVideo(true), 1200))
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('load', start)
+    }
+  }, [reduce])
 
   // 16:9 cover sizing: fills the screen edge-to-edge, cropping instead of letterboxing.
   const cover = {
@@ -59,27 +73,24 @@ export default function Hero() {
           animate: { y: 0 },
           transition: { duration: 0.9, delay: WORDS_AFTER + i * 0.07, ease: EASE },
         }
-  const fade = (extra) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 12 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, delay: WORDS_AFTER + words.length * 0.07 + extra, ease: EASE },
-        }
-
   return (
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink-950">
       {/* Poster first (also the whole picture when motion is reduced) */}
       <img
         src={poster}
-        onError={() => setPoster(`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`)}
+        onError={() =>
+          setPoster((p) =>
+            p.includes('vi_webp') ? `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg` : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+          )
+        }
+        fetchPriority="high"
+        decoding="async"
         alt=""
         aria-hidden="true"
         style={cover}
         className="object-cover"
       />
-      {!reduce && (
+      {showVideo && (
         <div className="absolute inset-0 overflow-hidden">
           <iframe
             title="Neelam Films showreel (muted)"
@@ -120,14 +131,14 @@ export default function Hero() {
             className="pointer-events-none absolute inset-x-0 top-0 z-30 h-1/2 origin-top bg-ink-950"
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: BARS, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: BARS, delay: 0.1, ease: [0.76, 0, 0.24, 1] }}
           />
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1/2 origin-bottom bg-ink-950"
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: BARS, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: BARS, delay: 0.1, ease: [0.76, 0, 0.24, 1] }}
           />
         </>
       )}
@@ -166,20 +177,17 @@ export default function Hero() {
             ))}
           </h1>
 
-          <motion.p
-            {...fade(0)}
-            className="mt-6 max-w-[46ch] border-l-2 border-gold-400 pl-4 text-base leading-relaxed text-cream-100 md:text-lg"
-          >
+          <p className="mt-6 max-w-[46ch] border-l-2 border-gold-400 pl-4 text-body md:text-body-lg text-cream-100">
             {hero.subheadline}
-          </motion.p>
+          </p>
 
-          <motion.div {...fade(0.12)} className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3">
+          <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3">
             <Button to={hero.primaryCta.link}>{hero.primaryCta.label}</Button>
             <Button variant="dark" onClick={() => setOpen(true)}>
               <Volume2 size={18} aria-hidden="true" />
               Play showreel with sound
             </Button>
-          </motion.div>
+          </div>
         </div>
       </div>
 
