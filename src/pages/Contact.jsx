@@ -425,7 +425,7 @@ export default function Contact() {
                                   Sessions happen at our studio:{' '}
                                   <ContactLink href={mapHref(contact)}>{contact.address}</ContactLink>
                                 </p>
-                                <Field {...dateField('studioDate', 'Session date')} />
+                                <Field {...dateField('studioDate', 'Which day do you want to record?', "Leave empty if you're not sure yet.")} />
                                 <Field
                                   {...field('studioAmount', { maxLength: 60,
                                     label: 'How many hours or songs?',
@@ -545,7 +545,7 @@ export default function Contact() {
                             )}
 
                             {g === 'digital' && (
-                              <Field {...dateField('deadline', 'When should it go live?', 'An approximate date is fine.')} />
+                              <Field {...dateField('deadline', 'By when should the website or app go live?', "An approximate date is fine. Leave empty if there's no deadline.")} />
                             )}
 
                             {g === 'other' && (

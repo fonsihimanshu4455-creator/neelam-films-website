@@ -337,3 +337,7 @@ body {
   .nf-send-btn:hover span { transform: none !important; }
   .nf-send-btn:hover svg { transform: rotate(45deg) !important; }
 }
+
+/* iOS Safari draws date inputs shorter than other fields and centres the value; match the text inputs. */
+input[type='date'] { -webkit-appearance: none; appearance: none; text-align: left; }
+input[type='date']::-webkit-date-and-time-value { text-align: left; }
