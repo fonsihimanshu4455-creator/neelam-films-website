@@ -29,8 +29,8 @@ function Row({ s, size }) {
         className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-5 outline-offset-4 md:py-6"
       >
         <span
-          className={`font-display leading-none text-ink-950 transition-colors group-hover:text-primary-700 ${
-            big ? 'text-[clamp(2rem,3.6vw,3.25rem)]' : 'text-[clamp(1.6rem,2.6vw,2.25rem)]'
+          className={`font-title font-semibold leading-tight text-ink-950 transition-colors group-hover:text-primary-700 ${
+            big ? 'text-[clamp(1.75rem,2.6vw,2.25rem)]' : 'text-h3'
           }`}
         >
           {s.title}
@@ -64,7 +64,7 @@ export default function ServicesGrid() {
   return (
     <section className="bg-bone py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <h2 className="max-w-[18ch] text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1]">
+        <h2 className="max-w-[18ch] text-h2">
           One crew, from the shoot to the stream.
         </h2>
 

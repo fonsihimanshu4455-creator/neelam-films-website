@@ -15,7 +15,7 @@ export default function Layout() {
   const location = useLocation()
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-bone text-white">
+    <div className="site relative flex min-h-screen flex-col bg-bone text-white">
       <NeelamLoader />
       <Navbar />
       <main className="flex-1">

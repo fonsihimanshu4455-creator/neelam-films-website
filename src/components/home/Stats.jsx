@@ -11,7 +11,7 @@ export default function Stats() {
   return (
     <section className="bg-ink-950 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <p className="max-w-[34ch] font-display text-[clamp(1.9rem,3.6vw,3.25rem)] font-bold leading-[1.08] text-bone">
+        <p className="max-w-[34ch] font-heading text-[clamp(1.9rem,3.6vw,3.25rem)] leading-[1.12] text-bone">
           Neelam Films started in Delhi in 1995 with a single camera. Today the same crew shoots films
           and ads, runs sound, light and LED for live events, streams them, and records in its own
           studios.
@@ -26,7 +26,7 @@ export default function Stats() {
               } ${i === 2 ? 'lg:border-l lg:pl-8' : ''}`}
             >
               <dt className="order-2 mt-3 text-base text-cream-200">{s.label}</dt>
-              <dd className="order-1 font-display text-[clamp(3.25rem,7vw,6rem)] font-extrabold leading-none text-bone">
+              <dd className="order-1 font-display text-stat font-bold tabular-nums text-bone">
                 {Number(s.value).toLocaleString('en-IN')}
                 <span className="text-gold-400">{s.suffix}</span>
               </dd>

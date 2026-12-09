@@ -86,7 +86,7 @@ export default function BlogPost() {
           <div className="space-y-5">
             {post.body.map((block, i) => {
               if (block.type === 'h2')
-                return <h2 key={i} className="pt-6 font-display text-2xl font-bold text-primary-700 md:text-3xl">{block.text}</h2>
+                return <h2 key={i} className="pt-6 font-title text-h3 font-semibold text-primary-700 md:text-3xl">{block.text}</h2>
               if (block.type === 'ul')
                 return (
                   <ul key={i} className="space-y-2.5 pl-1">
@@ -105,7 +105,7 @@ export default function BlogPost() {
           {/* Service CTA */}
           {service && (
             <div className="mt-12 rounded-3xl border border-cream-300 bg-cream-100 p-7 text-center md:p-9">
-              <h3 className="font-display text-xl font-bold text-primary-700">Ready to get started?</h3>
+              <h3 className="font-title text-h3 font-semibold text-primary-700">Ready to get started?</h3>
               <p className="mx-auto mt-2 max-w-md text-sm text-ink-700">
                 Explore our {service.title} services or get a free, no-obligation quote today.
               </p>
@@ -123,14 +123,14 @@ export default function BlogPost() {
           {/* FAQ */}
           {faqs.length > 0 && (
             <div className="mt-14">
-              <h2 className="mb-6 font-display text-2xl font-bold text-primary-700">Frequently asked questions</h2>
+              <h2 className="mb-6 font-title text-h3 font-semibold text-primary-700">Frequently asked questions</h2>
               <div className="space-y-3">
                 {faqs.map((f, i) => {
                   const isOpen = openFaq === i
                   return (
                     <div key={i} className={`overflow-hidden rounded-2xl border ${isOpen ? 'border-primary-700/40' : 'border-cream-300'} bg-cream-100`}>
                       <button onClick={() => setOpenFaq(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
-                        <span className="font-heading text-base font-semibold text-primary-700">{f.q}</span>
+                        <span className="font-title text-body font-semibold text-primary-700">{f.q}</span>
                         <ChevronDown size={20} className={`shrink-0 text-primary-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                       </button>
                       <AnimatePresence initial={false}>

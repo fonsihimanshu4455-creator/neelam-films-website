@@ -88,8 +88,8 @@ export default function About() {
                   <div className="absolute left-4 top-2 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-night-900 bg-gold-400 shadow md:left-1/2" />
                   <div className={`ml-10 md:ml-0 md:w-1/2 ${i % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'}`}>
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-gold-400/50 hover:shadow-soft">
-                      <span className="font-display text-2xl font-extrabold text-gold-400">{t.year}</span>
-                      <h3 className="mt-1 font-display text-lg font-bold text-white">{t.title}</h3>
+                      <span className="font-display text-2xl font-bold tabular-nums text-gold-400">{t.year}</span>
+                      <h3 className="mt-1 font-title text-h3 font-semibold text-white">{t.title}</h3>
                       <p className="mt-1 text-sm text-slate-400">{t.desc}</p>
                     </div>
                   </div>
@@ -123,7 +123,7 @@ export default function About() {
               <span className={`flex h-14 w-14 items-center justify-center rounded-2xl ${b.blue ? 'bg-white/15 text-white' : 'bg-gold-400/10 text-gold-400'}`}>
                 <b.icon size={28} />
               </span>
-              <h3 className={`mt-5 font-display text-2xl font-bold ${b.blue ? 'text-white' : 'text-white'}`}>
+              <h3 className={`mt-5 font-title text-h3 font-semibold ${b.blue ? 'text-white' : 'text-white'}`}>
                 {b.title}
               </h3>
               <p className={`mt-3 leading-relaxed ${b.blue ? 'text-white/70' : 'text-slate-400'}`}>{b.text}</p>
@@ -152,7 +152,7 @@ export default function About() {
                 <p className="font-serif text-2xl italic text-slate-100">“{founder.quote}”</p>
                 <p className="mt-5 text-sm leading-relaxed text-slate-400">{founder.bio}</p>
                 <div className="mt-5">
-                  <p className="font-display text-xl font-bold text-white">{founder.name}</p>
+                  <p className="font-title text-h3 font-semibold text-white">{founder.name}</p>
                   <p className="text-sm text-gold-400">{founder.role}</p>
                 </div>
               </div>

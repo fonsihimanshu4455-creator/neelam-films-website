@@ -1,35 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Metric-matched fallbacks (measured from the real fonts) so text does not
+   jump when the web fonts arrive. */
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial'), local('Liberation Sans'); size-adjust: 98.4%; ascent-override: 89.2%; descent-override: 21.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Display Fallback'; src: local('Arial Bold'), local('Arial'), local('Liberation Sans'); font-weight: 700 800; size-adjust: 84%; ascent-override: 104.5%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Serif Fallback'; src: local('Times New Roman'), local('Liberation Serif'); size-adjust: 83.6%; ascent-override: 118.4%; descent-override: 37.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Plex Mono Fallback'; src: local('Courier New'), local('Liberation Mono'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
+
 @layer base {
   html {
-    font-family: 'Manrope', system-ui, sans-serif;
+    font-family: Archivo, 'Archivo Fallback', sans-serif;
+    font-size: 100%;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  /* Headlines: Instrument Serif, the high-contrast face of a film title card.
-     It has one weight, so faux bold is switched off. */
-  h1,
-  h2,
-  h3,
-  h4,
-  .font-display,
-  .font-heading,
-  .font-serif {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-weight: 400 !important;
-    font-synthesis: none;
-    font-style: normal;
-    letter-spacing: -0.015em;
+  /* Default heading = title role (also what the admin panel gets). */
+  h1, h2, h3, h4 {
+    font-family: Archivo, 'Archivo Fallback', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     text-wrap: balance;
-  }
-  h1,
-  h2,
-  h3,
-  h4 {
     color: #120a0d;
   }
+
+  /* Public site roles: H1 display, H2 editorial serif, H3/H4 title. */
+  :where(.site) h1 {
+    font-family: Archivo, 'Archivo Display Fallback', sans-serif;
+    font-variation-settings: 'wdth' 72;
+    font-weight: 780;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+  :where(.site) h2 {
+    font-family: 'Instrument Serif', 'Instrument Serif Fallback', serif;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+  }
+  :where(.site) p { text-wrap: pretty; }
 
   :focus-visible {
     outline: 2px solid #7a0e2c;

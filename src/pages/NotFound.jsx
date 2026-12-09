@@ -6,8 +6,8 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
       <Seo title="Page Not Found — Neelam Films" noindex />
-      <span className="font-display text-8xl font-extrabold text-primary-700">404</span>
-      <h1 className="mt-4 font-display text-2xl font-bold text-white">Page Not Found</h1>
+      <span className="font-display text-[clamp(6rem,18vw,10rem)] font-bold leading-none tabular-nums text-primary-700">404</span>
+      <h1 className="mt-4 text-display-sm text-ink-950">Page Not Found</h1>
       <p className="mt-2 max-w-md text-slate-400">
         The page you're looking for doesn't exist or has been moved.
       </p>

@@ -14,7 +14,7 @@ export default function Testimonials() {
   return (
     <section className="bg-cream-50 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <h2 className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1]">
+        <h2 className="text-h2">
           In our clients&apos; words
         </h2>
 
@@ -22,7 +22,7 @@ export default function Testimonials() {
           {items.map((t) => (
             <li key={t.id} className="border-t border-cream-300 py-8 md:py-10">
               <blockquote>
-                <p className="max-w-[60ch] text-lg leading-relaxed text-ink-900 md:text-xl">“{t.quote}”</p>
+                <p className="max-w-[60ch] font-heading text-quote italic text-ink-900">“{t.quote}”</p>
                 <footer className="mt-5 text-[15px] font-semibold text-ink-700">{t.name}</footer>
               </blockquote>
             </li>

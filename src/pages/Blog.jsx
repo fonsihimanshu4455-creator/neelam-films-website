@@ -57,7 +57,7 @@ export default function Blog() {
                       <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-ink-600">
                         <span>{post.readTime}</span>
                       </div>
-                      <h2 className="mt-2 font-display text-xl font-bold leading-snug text-primary-700 transition group-hover:text-primary-800">
+                      <h2 className="mt-2 font-title text-h3 font-semibold leading-snug text-primary-700 transition group-hover:text-primary-800">
                         {post.title}
                       </h2>
                       <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-700">{post.excerpt}</p>

@@ -81,7 +81,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-2">
-          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink-950">Explore</h2>
+          <h2 className="font-title text-[15px] font-semibold tracking-normal text-ink-950">Explore</h2>
           <ul className="mt-4 space-y-3 text-[15px]">
             {[
               { label: 'Home', to: '/' },
@@ -98,7 +98,7 @@ export default function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink-950">Services</h2>
+          <h2 className="font-title text-[15px] font-semibold tracking-normal text-ink-950">Services</h2>
           <ul className="mt-4 space-y-3 text-[15px]">
             {services.map((s) => (
               <li key={s.id}>
@@ -109,21 +109,21 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink-950">Studio &amp; office</h2>
+          <h2 className="font-title text-[15px] font-semibold tracking-normal text-ink-950">Studio &amp; office</h2>
           <ul className="mt-4 space-y-4 text-[15px]">
             <li className="flex gap-3">
               <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
-              <span>{contact.address}</span>
+              <span className="font-data text-small leading-relaxed">{contact.address}</span>
             </li>
             <li className="flex gap-3">
               <Phone size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
-              <a href={`tel:${contact.phoneRaw}`} className="font-mono hover:text-primary-700">{contact.phone}</a>
+              <a href={`tel:${contact.phoneRaw}`} className="font-data hover:text-primary-700">{contact.phone}</a>
             </li>
             <li className="flex gap-3">
               <Mail size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
               <a href={`mailto:${contact.email}`} className="break-all hover:text-primary-700">{contact.email}</a>
             </li>
-            {contact.hours && <li className="pl-[30px]">{contact.hours}</li>}
+            {contact.hours && <li className="pl-[30px] font-data text-small">{contact.hours}</li>}
           </ul>
         </div>
       </div>

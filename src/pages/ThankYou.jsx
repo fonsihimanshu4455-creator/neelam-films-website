@@ -39,7 +39,7 @@ export default function ThankYou() {
           <CheckCircle2 size={40} className="text-white" />
         </div>
 
-        <h1 className="mt-4 font-display text-4xl font-bold text-primary-700 md:text-5xl">
+        <h1 className="mt-4 text-display-sm text-ink-950">
           Thank you!
         </h1>
         <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-ink-700 md:text-lg">

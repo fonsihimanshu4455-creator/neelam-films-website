@@ -13,7 +13,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, children }) 
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 md:px-8 md:pb-20">
         <div className="max-w-4xl">
-          <h1 className="text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] !text-bone">
+          <h1 className="text-display-sm !text-bone">
             {title}
           </h1>
           {subtitle && (

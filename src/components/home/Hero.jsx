@@ -135,7 +135,7 @@ export default function Hero() {
       {/* Camera monitor marks: REC + running timecode, top right */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-[104px] z-20 flex items-center gap-2.5 font-mono text-xs tracking-[0.12em] text-cream-200 md:right-8 md:text-sm"
+        className="pointer-events-none absolute right-5 top-[104px] z-20 flex items-center gap-2.5 font-data text-xs tracking-[0.12em] text-cream-200 md:right-8 md:text-sm"
       >
         <span className={`h-2 w-2 rounded-full bg-red-600 ${reduce ? '' : 'animate-pulse'}`} />
         <span>REC</span>
@@ -155,7 +155,7 @@ export default function Hero() {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
         <div className="mx-auto max-w-7xl px-5 pb-10 md:px-8 md:pb-14">
-          <h1 className="max-w-[15ch] text-[clamp(3.1rem,9.6vw,7.75rem)] leading-[1] tracking-[-0.02em] !text-bone [text-shadow:0_2px_30px_rgba(18,10,13,0.55)]">
+          <h1 className="max-w-[14ch] text-display !text-bone [text-shadow:0_2px_30px_rgba(18,10,13,0.55)]">
             {words.map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-top">
                 <motion.span className="inline-block" {...rise(i)}>

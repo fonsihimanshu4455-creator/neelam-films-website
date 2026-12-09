@@ -14,37 +14,64 @@ colors:
   bone-on-ink-muted: "#e9e2d8"
 typography:
   display:
-    fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(2.9rem, 8.4vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.88
-    letterSpacing: "-0.01em"
-  headline:
-    fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(2.5rem, 5.4vw, 4.75rem)"
-    fontWeight: 800
+    fontFamily: "Archivo (wdth 72), Archivo Display Fallback, sans-serif"
+    fontSize: "clamp(3.5rem, 9vw, 9rem)"
+    fontWeight: 780
     lineHeight: 0.92
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.02em"
+  display-sm:
+    fontFamily: "Archivo (wdth 72), Archivo Display Fallback, sans-serif"
+    fontSize: "clamp(3rem, 7vw, 6.5rem)"
+    fontWeight: 780
+    lineHeight: 0.93
+    letterSpacing: "-0.018em"
+  heading:
+    fontFamily: "Instrument Serif, Instrument Serif Fallback, serif"
+    fontSize: "clamp(2.25rem, 4.5vw, 4rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.012em"
+  quote:
+    fontFamily: "Instrument Serif, Instrument Serif Fallback, serif"
+    fontSize: "clamp(1.5rem, 1.3rem + 0.5vw, 1.75rem)"
+    fontWeight: 400
+    lineHeight: 1.3
   title:
-    fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "clamp(1.6rem, 3.6vw, 3.25rem)"
+    fontFamily: "Archivo, Archivo Fallback, sans-serif"
+    fontSize: "clamp(1.5rem, 1.25rem + 0.6vw, 1.75rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  stat:
+    fontFamily: "Archivo (wdth 72), Archivo Display Fallback, sans-serif"
+    fontSize: "clamp(3rem, 6vw, 5rem)"
     fontWeight: 700
     lineHeight: 1
   body:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Archivo, Archivo Fallback, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  body-lg:
+    fontFamily: "Archivo, Archivo Fallback, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Manrope, system-ui, sans-serif"
+    fontFamily: "Archivo, Archivo Fallback, sans-serif"
     fontSize: "15px"
     fontWeight: 600
     lineHeight: 1.4
-  data:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "1rem"
+  small:
+    fontFamily: "Archivo, Archivo Fallback, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.3
+    lineHeight: 1.5
+  data:
+    fontFamily: "IBM Plex Mono, Plex Mono Fallback, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
   none: "0px"
   sm: "3px"
@@ -98,6 +125,22 @@ Colour fields own whole sections: Ink for footage and facts, Bone for reading, o
 - **Bone #f3eee7**: page background and reading sections; #faf7f2 for the client strip and testimonials.
 - **Grey #5e5458**: body text on Bone (6.3:1). Headings on Bone use Ink; text on Ink uses Bone or #e9e2d8.
 - **Hairline #d9cfc3**: 1px rules between list rows.
+
+### Named Rules
+- **Gold stays on Ink.** Gold on Bone fails contrast and reads as decoration.
+- **One Burgundy field per page.** The close. Everywhere else Burgundy is a button or a word.
+
+## Typography
+
+### Hierarchy
+Each role has its own face so the page is never flat. Tailwind exposes the roles as `font-display`, `font-heading`, `font-title`, `font-body`, `font-data` and sizes `text-display`, `text-display-sm`, `text-h2`, `text-h3`, `text-quote`, `text-stat`, `text-body`, `text-body-lg`, `text-small`.
+- **Display** (Archivo condensed, wdth 72, 780): every page H1, the hero line. Film-title punch.
+- **Heading** (Instrument Serif 400): section H2s, large and editorial; the contrast against the condensed display.
+- **Title** (Archivo normal width, 600): H3s, service names, card and project titles. Never serif.
+- **Body** (Archivo 400–500, 17–18px, line-height 1.6, under 65ch): text, nav, buttons, forms.
+- **Stat** (Archivo condensed, tabular figures): the four numbers.
+- **Quote** (Instrument Serif, roman or italic, never gold): testimonial quotes and the founder quote.
+- **Data** (IBM Plex Mono 400): phone numbers, timecode, hours, address. Nowhere else.
 
 ### Named Rules
 - **Gold stays on Ink.** Gold on Bone fails contrast and reads as decoration.

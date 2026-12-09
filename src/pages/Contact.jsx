@@ -82,7 +82,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="rounded-3xl border border-cream-300 bg-cream-100 p-8 shadow-soft md:p-10"
           >
-            <h2 className="font-display text-2xl font-bold text-primary-700">Send us a message</h2>
+            <h2 className="font-title text-h3 font-semibold text-primary-700">Send us a message</h2>
             <p className="mt-2 text-sm text-ink-700">Fill the form and we'll get back within 24 hours.</p>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-5">
@@ -165,7 +165,7 @@ export default function Contact() {
             className="space-y-6"
           >
             <div className="rounded-3xl bg-gradient-to-br from-primary-600 to-primary-800 p-8 text-white shadow-soft md:p-10">
-              <h2 className="font-display text-2xl font-bold !text-white">Contact information</h2>
+              <h2 className="font-title text-h3 font-semibold !text-white">Contact information</h2>
               <p className="mt-2 text-sm text-white/70">Reach us directly through any of these channels.</p>
 
               <ul className="mt-7 space-y-5 text-sm">

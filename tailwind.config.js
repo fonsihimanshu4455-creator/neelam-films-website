@@ -57,12 +57,29 @@ export default {
           700: '#2a1e22',
         },
       },
+      // Type roles. Use the role, never a font name, so one face can't end up everywhere.
       fontFamily: {
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
-        heading: ['"Instrument Serif"', 'Georgia', 'serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        display: [['Archivo', '"Archivo Display Fallback"', 'sans-serif'], { fontVariationSettings: '"wdth" 72' }],
+        heading: ['"Instrument Serif"', '"Instrument Serif Fallback"', 'serif'],
+        title: ['Archivo', '"Archivo Fallback"', 'sans-serif'],
+        body: ['Archivo', '"Archivo Fallback"', 'sans-serif'],
+        data: ['"IBM Plex Mono"', '"Plex Mono Fallback"', 'monospace'],
+        // Tailwind defaults point at the roles so stray font-sans/serif/mono stay in the system.
+        sans: ['Archivo', '"Archivo Fallback"', 'sans-serif'],
+        serif: ['"Instrument Serif"', '"Instrument Serif Fallback"', 'serif'],
+        mono: ['"IBM Plex Mono"', '"Plex Mono Fallback"', 'monospace'],
+      },
+      // Fluid scale: each level carries its own leading and tracking.
+      fontSize: {
+        display: ['clamp(3.5rem, 9vw, 9rem)', { lineHeight: '0.92', letterSpacing: '-0.02em' }],
+        'display-sm': ['clamp(3rem, 7vw, 6.5rem)', { lineHeight: '0.93', letterSpacing: '-0.018em' }],
+        h2: ['clamp(2.25rem, 4.5vw, 4rem)', { lineHeight: '1.04', letterSpacing: '-0.012em' }],
+        h3: ['clamp(1.5rem, 1.25rem + 0.6vw, 1.75rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        quote: ['clamp(1.5rem, 1.3rem + 0.5vw, 1.75rem)', { lineHeight: '1.3', letterSpacing: '-0.005em' }],
+        stat: ['clamp(3rem, 6vw, 5rem)', { lineHeight: '1', letterSpacing: '-0.02em' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.6' }],
+        body: ['1.0625rem', { lineHeight: '1.6' }],
+        small: ['0.875rem', { lineHeight: '1.5' }],
       },
       letterSpacing: {
         tightest: '-0.04em',

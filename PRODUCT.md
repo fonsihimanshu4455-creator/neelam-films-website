@@ -36,7 +36,7 @@ Behind the camera in Delhi since 1995: one crew that has been shooting, lighting
 - Name: Neelam Films (the recording arm is referred to as Neelam Recordings in reviews).
 - Logo: public/logo.png.
 - Owner-pinned palette: Ink #120A0D, Bone #F3EEE7, Burgundy #7A0E2C (brand + primary button), Gold #D4A24B (small marks on dark only), Grey #5E5458 (body text).
-- Type (changed on owner feedback, Dec 2026): Instrument Serif for headlines, Manrope for text, IBM Plex Mono for small data such as timecode.
+- Type roles (owner brief, Dec 2026): Archivo condensed for H1 and stats, Instrument Serif for H2 and quotes, Archivo for titles and text, IBM Plex Mono for small data such as timecode.
 - The one line to remember: behind the camera in Delhi since 1995.
 
 ## Evidence on Hand

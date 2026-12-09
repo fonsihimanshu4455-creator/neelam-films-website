@@ -129,7 +129,7 @@ export default function ServicePage({ serviceId }) {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-700/10 text-primary-700 transition group-hover:bg-primary-700 group-hover:text-bone">
                   <Icon name={service.icon} size={24} />
                 </span>
-                <h3 className="mt-5 font-display text-xl font-bold text-primary-700">{o.title}</h3>
+                <h3 className="mt-5 font-title text-h3 font-semibold text-primary-700">{o.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-700">{o.desc}</p>
               </motion.div>
             ))}
@@ -160,8 +160,8 @@ export default function ServicePage({ serviceId }) {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="relative rounded-3xl border border-cream-300 bg-cream-100 p-7"
               >
-                <span className="font-display text-6xl font-extrabold text-primary-700/30">{p.step}</span>
-                <h3 className="mt-3 font-display text-lg font-bold text-primary-700">{p.title}</h3>
+                <span className="font-display text-6xl font-bold tabular-nums text-primary-700/30">{p.step}</span>
+                <h3 className="mt-3 font-title text-h3 font-semibold text-primary-700">{p.title}</h3>
                 <p className="mt-2 text-sm text-ink-700">{p.desc}</p>
               </motion.div>
             ))}
@@ -254,9 +254,9 @@ export default function ServicePage({ serviceId }) {
                       : 'border-cream-300 bg-cream-100 shadow-sm'
                   }`}
                 >
-                  <h3 className="font-display text-lg font-bold text-primary-700">{p.name}</h3>
+                  <h3 className="font-title text-h3 font-semibold text-primary-700">{p.name}</h3>
                   <div className="mt-3 flex items-end gap-1">
-                    <span className="font-display text-3xl font-extrabold text-primary-700">{p.price}</span>
+                    <span className="font-display text-3xl font-bold tabular-nums text-primary-700">{p.price}</span>
                     <span className="mb-1 text-sm text-ink-700">/ {p.unit}</span>
                   </div>
                   <ul className="mt-6 flex-1 space-y-3">
@@ -343,7 +343,7 @@ export default function ServicePage({ serviceId }) {
                     onClick={() => setOpenFaq(isOpen ? -1 : i)}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   >
-                    <span className="font-heading text-base font-semibold text-primary-700">{f.q}</span>
+                    <span className="font-title text-body font-semibold text-primary-700">{f.q}</span>
                     <ChevronDown
                       size={20}
                       className={`shrink-0 text-primary-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}

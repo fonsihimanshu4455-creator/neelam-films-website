@@ -92,10 +92,10 @@ export default function EquipmentGrid() {
                   </span>
                 </div>
                 <div className="p-6">
-                  <h3 className="font-display text-lg font-bold text-primary-700">{e.name}</h3>
+                  <h3 className="font-title text-h3 font-semibold text-primary-700">{e.name}</h3>
                   <p className="mt-1 text-sm text-ink-700">{e.desc}</p>
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="font-display text-xl font-extrabold text-primary-700">
+                    <span className="font-display text-xl font-bold tabular-nums text-primary-700">
                       {e.rate}
                       <span className="text-sm font-medium text-ink-700"> / {e.unit}</span>
                     </span>
