@@ -581,13 +581,14 @@ function ErrorText({ id, msg }) {
 }
 
 function Info({ icon: Icon, label, children }) {
+  // dl > div > dt + dd only (valid definition list); the icon sits inside dt
   return (
-    <div className="flex gap-4 py-5">
-      <Icon size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
-      <div className="min-w-0">
-        <dt className="text-small text-ink-700">{label}</dt>
-        <dd className="mt-0.5 text-body text-ink-950">{children}</dd>
-      </div>
+    <div className="grid grid-cols-[20px_1fr] gap-x-4 py-5">
+      <dt className="col-span-2 grid grid-cols-subgrid items-center text-small text-ink-700">
+        <Icon size={20} aria-hidden="true" className="text-primary-700" />
+        <span>{label}</span>
+      </dt>
+      <dd className="col-start-2 mt-0.5 min-w-0 text-body text-ink-950">{children}</dd>
     </div>
   )
 }

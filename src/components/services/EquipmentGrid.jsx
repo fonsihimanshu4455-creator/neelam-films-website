@@ -103,7 +103,7 @@ export default function EquipmentGrid() {
                       href={rentLink(e)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-95"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-xs font-semibold text-ink-950 shadow-sm transition hover:brightness-95"
                     >
                       <MessageCircle size={14} fill="currentColor" />
                       Rent now

@@ -53,7 +53,7 @@ export default function ThankYou() {
             href={`https://wa.me/${contact.whatsapp}?text=Hi%20Neelam%20Films`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-95"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-ink-950 shadow-sm transition hover:brightness-95"
           >
             <MessageCircle size={18} fill="currentColor" /> Chat on WhatsApp
           </a>

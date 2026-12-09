@@ -160,7 +160,7 @@ export default function ServicePage({ serviceId }) {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="relative rounded-3xl border border-cream-300 bg-cream-100 p-7"
               >
-                <span className="font-display text-6xl font-bold tabular-nums text-primary-700/30">{p.step}</span>
+                <span className="font-display text-6xl font-bold tabular-nums text-primary-700">{p.step}</span>
                 <h3 className="mt-3 font-title text-h3 font-semibold text-primary-700">{p.title}</h3>
                 <p className="mt-2 text-sm text-ink-700">{p.desc}</p>
               </motion.div>
@@ -304,7 +304,7 @@ export default function ServicePage({ serviceId }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-sm transition hover:brightness-95"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-ink-950 shadow-sm transition hover:brightness-95"
               >
                 <MessageCircle size={16} fill="currentColor" /> WhatsApp
               </a>

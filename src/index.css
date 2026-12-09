@@ -259,3 +259,11 @@ body {
   filter: none;
   opacity: 1;
 }
+
+/* Section subtitles on dark sections */
+:is(.bg-ink-950, .bg-ink-900, .bg-night-900, .bg-night-800, .bg-night-700) .section-sub {
+  color: #e9e2d8;
+}
+:is(.bg-ink-950, .bg-ink-900, .bg-night-900, .bg-night-800, .bg-night-700) .section-title {
+  color: #f3eee7;
+}

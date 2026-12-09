@@ -1,7 +1,7 @@
 /**
  * Section heading + optional subtitle. (`eyebrow` is accepted but not shown:
  * a label above every heading reads as template chrome.)
- * Dark-theme by default; pass light={false} for use on white backgrounds.
+ * Colours follow the section: on a dark section the subtitle turns light (index.css).
  */
 export default function SectionHeader({
   // eslint-disable-next-line no-unused-vars
@@ -9,7 +9,6 @@ export default function SectionHeader({
   title,
   subtitle,
   align = 'center',
-  light = false,
 }) {
   const alignClass =
     align === 'left' ? 'text-left items-start' : 'text-center items-center mx-auto'
@@ -19,14 +18,12 @@ export default function SectionHeader({
       className={`flex max-w-2xl flex-col gap-4 ${alignClass}`}
     >
       <h2
-        className={`text-4xl leading-[1] md:text-6xl ${
-          light ? 'text-ink-900' : 'text-ink-900'
-        }`}
+        className="section-title text-h2 text-ink-900"
       >
         {title}
       </h2>
       {subtitle && (
-        <p className={`text-base md:text-lg ${light ? 'text-ink-700' : 'text-ink-700'}`}>
+        <p className="section-sub text-body md:text-body-lg text-ink-700">
           {subtitle}
         </p>
       )}
