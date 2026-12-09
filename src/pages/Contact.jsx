@@ -4,6 +4,31 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useData } from '../context/DataContext'
 import Seo from '../components/common/Seo'
+import Faq from '../components/common/Faq'
+import { faqSchema } from '../lib/faqSchema'
+
+const FAQS = [
+  {
+    q: 'How soon will I hear back?',
+    a: 'Within 24 hours, usually the same day. If you turn on "Reply on WhatsApp", we answer there; otherwise we call you on the number you give.',
+  },
+  {
+    q: 'What should I tell you to get a quote?',
+    a: 'The service you need, the date, the city or venue, and how long the shoot or event runs. A budget range and a reference video help us suggest the right setup, but both are optional.',
+  },
+  {
+    q: 'Is the quote free?',
+    a: 'Yes. You get an itemised quote in writing before anything is booked, with no obligation.',
+  },
+  {
+    q: 'How do I confirm a booking?',
+    a: 'A booking is confirmed with an advance. The balance is settled as per the milestones we agree in writing before we start.',
+  },
+  {
+    q: 'Can I visit the studio?',
+    a: 'Yes. Call or WhatsApp us first to fix a time, and use "Get directions" on this page to reach our Mayur Vihar office.',
+  },
+]
 
 // Same Google Apps Script endpoint used by the landing pages → logs to the "Leads" sheet.
 // The payload keeps the same seven keys; the new answers travel inside `message`,
@@ -159,6 +184,7 @@ export default function Contact() {
         title="Contact Neelam Films — Delhi Production & Live Events | Get a Free Quote"
         description="Get a free quote from Neelam Films, Delhi. Call +91 99990 00873 or WhatsApp us for film production, live events, streaming, recording studio & equipment rental."
         path="/contact"
+        schema={faqSchema(FAQS)}
       />
 
       {/* Compact top: headline and three direct routes */}
@@ -435,6 +461,8 @@ export default function Contact() {
           </aside>
         </div>
       </section>
+
+      <Faq faqs={FAQS} title="Before you write" className="border-t border-cream-300" />
     </>
   )
 }

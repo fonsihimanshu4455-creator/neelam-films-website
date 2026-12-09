@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Check, Play, ArrowRight, ChevronDown, Phone, MessageCircle } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Check, Play, ArrowRight, Phone, MessageCircle } from 'lucide-react'
 import { useData } from '../context/DataContext'
 import Seo from '../components/common/Seo'
 import PageHero from '../components/common/PageHero'
@@ -10,6 +10,8 @@ import VideoModal from '../components/common/VideoModal'
 import Button from '../components/common/Button'
 import Icon from '../components/common/Icon'
 import Reveal from '../components/common/Reveal'
+import Faq from '../components/common/Faq'
+import { faqSchema } from '../lib/faqSchema'
 import EquipmentGrid from '../components/services/EquipmentGrid'
 
 /**
@@ -51,7 +53,6 @@ export default function ServicePage({ serviceId }) {
   const service = data.services.find((s) => s.id === serviceId)
   const settings = data.settings || {}
   const [videoOpen, setVideoOpen] = useState(false)
-  const [openFaq, setOpenFaq] = useState(0)
 
   if (!service) {
     return (
@@ -73,15 +74,7 @@ export default function ServicePage({ serviceId }) {
       description: service.seoDescription || service.description,
       provider: { '@type': 'LocalBusiness', name: 'Neelam Films', '@id': 'https://www.neelamfilms.com/#business' },
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    },
+    faqSchema(faqs),
   ]
 
   return (
@@ -319,55 +312,10 @@ export default function ServicePage({ serviceId }) {
         </section>
       )}
 
-      {/* FAQ */}
-      <section className="px-5 py-24 md:px-8 md:py-32">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-14 flex justify-center text-center">
-            <SectionHeader
-              eyebrow="Good to know"
-              title="Frequently asked questions"
-              subtitle="Quick answers about how we work. Still unsure? Just reach out."
-            />
-          </div>
-          <div className="space-y-3">
-            {faqs.map((f, i) => {
-              const isOpen = openFaq === i
-              return (
-                <div
-                  key={i}
-                  className={`overflow-hidden rounded-2xl border transition ${
-                    isOpen ? 'border-primary-700/40 bg-cream-100' : 'border-cream-300 bg-cream-100'
-                  }`}
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? -1 : i)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-                  >
-                    <span className="font-title text-body font-semibold text-primary-700">{f.q}</span>
-                    <ChevronDown
-                      size={20}
-                      className={`shrink-0 text-primary-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-6 pb-5 text-sm leading-relaxed text-ink-700">{f.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+      <Faq
+        faqs={faqs}
+        subtitle="Quick answers about how we work. Still unsure? Just reach out."
+      />
 
       <CTASection title={`Ready to start your ${service.title.toLowerCase()} project?`} />
 
