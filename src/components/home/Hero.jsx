@@ -93,6 +93,13 @@ export default function Hero() {
         </div>
       )}
 
+      {/* Soft focus over the footage: the reel has text slides of its own, so
+          the background reads as moving light, not words. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [-webkit-backdrop-filter:blur(7px)] [backdrop-filter:blur(7px)]"
+      />
+
       {/* Scrim: dims the footage overall (its own titles and captions recede) and goes
           near-solid behind the words on the left and bottom. */}
       <div
@@ -100,7 +107,7 @@ export default function Hero() {
         aria-hidden="true"
         style={{
           background:
-            'linear-gradient(to right, rgba(18,10,13,0.9) 0%, rgba(18,10,13,0.72) 34%, rgba(18,10,13,0.25) 70%, rgba(18,10,13,0.1) 100%), linear-gradient(to top, rgba(18,10,13,0.95) 0%, rgba(18,10,13,0.5) 40%, rgba(18,10,13,0) 75%), rgba(18,10,13,0.25)',
+            'linear-gradient(to right, rgba(18,10,13,0.9) 0%, rgba(18,10,13,0.72) 34%, rgba(18,10,13,0.25) 70%, rgba(18,10,13,0.1) 100%), linear-gradient(to top, rgba(18,10,13,0.95) 0%, rgba(18,10,13,0.5) 40%, rgba(18,10,13,0) 75%), rgba(18,10,13,0.35)',
         }}
       />
 
@@ -148,7 +155,7 @@ export default function Hero() {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
         <div className="mx-auto max-w-7xl px-5 pb-10 md:px-8 md:pb-14">
-          <h1 className="max-w-[15ch] text-[clamp(3.1rem,9.6vw,7.75rem)] font-black uppercase leading-[0.86] tracking-[-0.015em] !text-bone [text-shadow:0_2px_30px_rgba(18,10,13,0.55)]">
+          <h1 className="max-w-[15ch] text-[clamp(3.1rem,9.6vw,7.75rem)] leading-[1] tracking-[-0.02em] !text-bone [text-shadow:0_2px_30px_rgba(18,10,13,0.55)]">
             {words.map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-top">
                 <motion.span className="inline-block" {...rise(i)}>

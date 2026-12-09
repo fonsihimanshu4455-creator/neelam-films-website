@@ -6,7 +6,7 @@ import { useRef } from 'react'
  * loop eases down to `hoverRate` of its speed (playbackRate keeps the position,
  * so slowing never restarts it). Reduced motion stops the loop (global CSS rule).
  */
-export default function Marquee({ items = [], renderItem, hoverRate = 0.2, className = '', label }) {
+export default function Marquee({ items = [], renderItem, hoverRate = 0.5, className = '', label }) {
   const track = useRef(null)
 
   const setRate = (rate) => {

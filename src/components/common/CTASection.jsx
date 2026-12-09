@@ -17,7 +17,7 @@ export default function CTASection({
     <section className="bg-primary-700">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <h2 className="max-w-[16ch] text-[clamp(2.5rem,5.6vw,5rem)] font-extrabold uppercase leading-[0.92] !text-bone">
+          <h2 className="max-w-[16ch] text-[clamp(2.5rem,5.6vw,5rem)] leading-[1] !text-bone">
             {title}
           </h2>
           <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-primary-50">{subtitle}</p>

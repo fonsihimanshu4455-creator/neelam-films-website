@@ -84,14 +84,14 @@
       "refersTo": "button-primary",
       "description": "Main action: Get a quote.",
       "html": "<button class=\"ds-btn\">Get a quote</button>",
-      "css": ".ds-btn{background:#7a0e2c;color:#f3eee7;font:600 15px 'Hanken Grotesk',sans-serif;min-height:48px;padding:12px 24px;border:0;border-radius:3px;transition:background .2s}.ds-btn:hover{background:#640f27}.ds-btn:active{transform:translateY(1px)}"
+      "css": ".ds-btn{background:#7a0e2c;color:#f3eee7;font:600 15px Manrope,sans-serif;min-height:48px;padding:12px 24px;border:0;border-radius:3px;transition:background .2s}.ds-btn:hover{background:#640f27}.ds-btn:active{transform:translateY(1px)}"
     },
     {
       "name": "Credits Row",
       "kind": "custom",
       "description": "Service row in the credits list.",
       "html": "<a class=\"ds-row\" href=\"#\"><span>Live events</span><em>End-to-end live event production.</em></a>",
-      "css": ".ds-row{display:block;border-top:1px solid #d9cfc3;padding:24px 0;text-decoration:none}.ds-row span{display:block;font:800 3rem/1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase;color:#120a0d}.ds-row:hover span{color:#7a0e2c}.ds-row em{font:400 16px 'Hanken Grotesk',sans-serif;font-style:normal;color:#5e5458}"
+      "css": ".ds-row{display:block;border-top:1px solid #d9cfc3;padding:24px 0;text-decoration:none}.ds-row span{display:block;font:400 3rem/1 'Instrument Serif',serif;color:#120a0d}.ds-row:hover span{color:#7a0e2c}.ds-row em{font:400 16px Manrope,sans-serif;font-style:normal;color:#5e5458}"
     }
   ],
   "narrative": {

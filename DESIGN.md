@@ -14,29 +14,29 @@ colors:
   bone-on-ink-muted: "#e9e2d8"
 typography:
   display:
-    fontFamily: "Archivo (wdth 75), Arial Narrow, sans-serif"
+    fontFamily: "Instrument Serif, Georgia, serif"
     fontSize: "clamp(2.9rem, 8.4vw, 6rem)"
     fontWeight: 800
     lineHeight: 0.88
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Archivo (wdth 75), Arial Narrow, sans-serif"
+    fontFamily: "Instrument Serif, Georgia, serif"
     fontSize: "clamp(2.5rem, 5.4vw, 4.75rem)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Archivo (wdth 75), Arial Narrow, sans-serif"
+    fontFamily: "Instrument Serif, Georgia, serif"
     fontSize: "clamp(1.6rem, 3.6vw, 3.25rem)"
     fontWeight: 700
     lineHeight: 1
   body:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 600
     lineHeight: 1.4
@@ -106,12 +106,12 @@ Colour fields own whole sections: Ink for footage and facts, Bone for reading, o
 ## Typography
 
 ### Hierarchy
-- **Display** (Archivo condensed 800, uppercase, 0.88 leading): the hero line only.
-- **Headline** (Archivo condensed 800, uppercase): one per section.
-- **Title** (Archivo condensed 700, uppercase): service names in the credits list, project titles.
-- **Body** (Hanken Grotesk 400, 16–20px, under 60ch).
-- **Label** (Hanken Grotesk 600, 15px, sentence case): nav, buttons, group headings, names under quotes.
-- **Data** (IBM Plex Mono): phone numbers. Numbers in the stats use Archivo; Plex is for data you would dial or type.
+- **Display** (Instrument Serif 400, sentence case, 0.95 leading): the hero line only.
+- **Headline** (Instrument Serif 400, sentence case): one per section.
+- **Title** (Instrument Serif 400): service names in the credits list, project titles.
+- **Body** (Manrope 400, 16–20px, under 60ch).
+- **Label** (Manrope 600, 15px, sentence case): nav, buttons, group headings, names under quotes.
+- **Data** (IBM Plex Mono): phone numbers. Numbers in the stats use Instrument Serif; Plex is for data you would dial or type.
 
 ### Named Rules
 - **No eyebrows.** A heading carries itself; no tracked caps label above it.

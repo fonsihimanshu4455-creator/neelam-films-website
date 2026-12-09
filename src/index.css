@@ -1,14 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   html {
-    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    font-family: 'Manrope', system-ui, sans-serif;
   }
 
-  /* Headlines: Archivo at condensed width, set like film credits */
+  /* Headlines: Instrument Serif, the high-contrast face of a film title card.
+     It has one weight, so faux bold is switched off. */
   h1,
   h2,
   h3,
@@ -16,11 +17,11 @@
   .font-display,
   .font-heading,
   .font-serif {
-    font-family: 'Archivo', 'Arial Narrow', sans-serif;
-    font-stretch: 75%;
-    font-variation-settings: 'wdth' 75;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400 !important;
+    font-synthesis: none;
     font-style: normal;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   h1,
@@ -28,10 +29,6 @@
   h3,
   h4 {
     color: #120a0d;
-    font-weight: 700;
-  }
-  .font-display {
-    font-weight: 800;
   }
 
   :focus-visible {

@@ -25,7 +25,7 @@ export default function Portfolio() {
       />
 
       <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
-        <h1 className="text-[clamp(2.75rem,7vw,6rem)] font-extrabold uppercase leading-[0.9] !text-bone">Showreel</h1>
+        <h1 className="text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] !text-bone">Showreel</h1>
         <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-cream-200">
           A cut of our films, events and streams. Project-by-project case studies are on the way.
         </p>
@@ -55,7 +55,7 @@ export default function Portfolio() {
       {projects.length > 0 && (
         <section className="border-t border-bone/15">
           <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
-            <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold uppercase leading-[0.95]">Projects</h2>
+            <h2 className="text-[clamp(2rem,4vw,3.25rem)] leading-[1]">Projects</h2>
             <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((p) => (
                 <li key={p.id}>
@@ -80,7 +80,7 @@ export default function Portfolio() {
                         </span>
                       )}
                     </span>
-                    <span className="mt-4 block font-display text-2xl font-bold uppercase leading-tight text-bone">
+                    <span className="mt-4 block font-display text-2xl leading-tight text-bone">
                       {p.title}
                     </span>
                     <span className="mt-1 block text-[15px] text-cream-200">

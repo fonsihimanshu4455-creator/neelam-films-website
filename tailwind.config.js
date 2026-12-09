@@ -58,10 +58,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-        display: ['Archivo', '"Arial Narrow"', 'sans-serif'],
-        heading: ['Archivo', '"Arial Narrow"', 'sans-serif'],
-        serif: ['Archivo', '"Arial Narrow"', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        heading: ['"Instrument Serif"', 'Georgia', 'serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {

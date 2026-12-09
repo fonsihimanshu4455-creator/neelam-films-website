@@ -19,7 +19,7 @@ export default function SectionHeader({
       className={`flex max-w-2xl flex-col gap-4 ${alignClass}`}
     >
       <h2
-        className={`text-4xl font-extrabold uppercase leading-[0.95] md:text-6xl ${
+        className={`text-4xl leading-[1] md:text-6xl ${
           light ? 'text-ink-900' : 'text-ink-900'
         }`}
       >

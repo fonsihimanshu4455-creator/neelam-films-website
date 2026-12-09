@@ -14,7 +14,7 @@ export default function Testimonials() {
   return (
     <section className="bg-cream-50 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <h2 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-extrabold uppercase leading-[0.95]">
+        <h2 className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1]">
           In our clients&apos; words
         </h2>
 
