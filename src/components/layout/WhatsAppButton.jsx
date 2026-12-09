@@ -1,14 +1,18 @@
 import { motion } from 'framer-motion'
 import { MessageCircle } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 import { useData } from '../../context/DataContext'
 
 /**
- * Floating WhatsApp button (bottom-right).
+ * Floating WhatsApp button (bottom-right). Hidden on /contact, where WhatsApp
+ * is already one of the three routes at the top and the button would sit on the form.
  */
 export default function WhatsAppButton() {
   const { data } = useData()
   const number = data.contact.whatsapp
   const url = `https://wa.me/${number}?text=Hi%20Neelam%20Films`
+  const { pathname } = useLocation()
+  if (pathname === '/contact') return null
 
   return (
     <motion.a
