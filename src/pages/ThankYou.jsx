@@ -58,7 +58,7 @@ export default function ThankYou() {
             <MessageCircle size={18} fill="currentColor" /> Chat on WhatsApp
           </a>
           <a
-            href={`tel:${contact.phoneRaw}`}
+            href={`tel:+${contact.phoneRaw}`}
             className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3 text-sm font-semibold text-primary-700 transition hover:border-primary-700"
           >
             <Phone size={18} /> {contact.phone}

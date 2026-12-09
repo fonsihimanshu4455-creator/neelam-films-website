@@ -302,7 +302,7 @@ export default function ServicePage({ serviceId }) {
                 <MessageCircle size={16} fill="currentColor" /> WhatsApp
               </a>
               <a
-                href={`tel:${data.contact.phoneRaw}`}
+                href={`tel:+${data.contact.phoneRaw}`}
                 className="inline-flex items-center gap-2 rounded-full border border-primary-700/40 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-primary-700 transition hover:bg-primary-700 hover:text-white"
               >
                 <Phone size={16} /> Call now

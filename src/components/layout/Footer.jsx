@@ -117,7 +117,7 @@ export default function Footer() {
             </li>
             <li className="flex gap-3">
               <Phone size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
-              <a href={`tel:${contact.phoneRaw}`} className="font-data hover:text-primary-700">{contact.phone}</a>
+              <a href={`tel:+${contact.phoneRaw}`} className="font-data hover:text-primary-700">{contact.phone}</a>
             </li>
             <li className="flex gap-3">
               <Mail size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
