@@ -245,3 +245,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .page-fade { animation: none; }
 }
+
+/* Client logos: one ink-grey for all. Grayscale, then darken so pale marks
+   (yellow DHL, light badges) still read; multiply drops white logo boxes.
+   Hover brings the logo's own colours back without touching the loop speed. */
+.logo-ink {
+  filter: grayscale(1) brightness(0.62) contrast(1.35);
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  transition: filter 0.3s, opacity 0.3s;
+}
+.logo-ink:hover {
+  filter: none;
+  opacity: 1;
+}
