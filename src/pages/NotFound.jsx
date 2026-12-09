@@ -11,7 +11,7 @@ export default function NotFound() {
       <h1 className="mt-8 font-title text-[1.75rem] font-semibold leading-tight text-ink-950 md:text-[2rem]">
         404. This page isn&rsquo;t here.
       </h1>
-      <p className="mt-3 max-w-md text-body text-ink-700">
+      <p className="mt-3 max-w-md text-body text-ink-900">
         The link may be old, or the page has moved. Start from the home page.
       </p>
       <Link
