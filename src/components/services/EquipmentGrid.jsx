@@ -69,7 +69,7 @@ export default function EquipmentGrid() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04 }}
                 whileHover={{ y: -6 }}
-                className="group overflow-hidden rounded-3xl border border-cream-300 bg-cream-100 shadow-sm transition hover:border-primary-700/40 hover:shadow-soft"
+                className="group overflow-hidden rounded-[3px] border border-cream-300 bg-cream-100 shadow-sm transition hover:border-primary-700/40 hover:shadow-soft"
               >
                 <div className="relative h-44 overflow-hidden bg-gradient-to-br from-primary-700 to-primary-600">
                   <div className="absolute inset-0 flex items-center justify-center text-gold-300">

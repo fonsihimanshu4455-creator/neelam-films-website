@@ -73,7 +73,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="block rounded-xl transition-transform hover:-translate-y-0.5"
+                  className="block rounded-[3px] transition-transform hover:-translate-y-0.5"
                 >
                   <s.Logo />
                 </a>

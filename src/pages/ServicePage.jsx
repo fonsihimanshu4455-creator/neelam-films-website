@@ -119,9 +119,9 @@ export default function ServicePage({ serviceId }) {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="group rounded-3xl border border-cream-300 bg-cream-100 p-7 shadow-sm transition hover:border-primary-700/40 hover:shadow-soft"
+                className="group rounded-[3px] border border-cream-300 bg-cream-100 p-7 shadow-sm transition hover:border-primary-700/40 hover:shadow-soft"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-700/10 text-primary-700 transition group-hover:bg-primary-700 group-hover:text-bone">
+                <span className="flex h-12 w-12 items-center justify-center rounded-[3px] bg-primary-700/10 text-primary-700 transition group-hover:bg-primary-700 group-hover:text-bone">
                   <Icon name={service.icon} size={24} />
                 </span>
                 <h3 className="mt-5 font-title text-h3 font-semibold text-primary-700">{o.title}</h3>
@@ -153,7 +153,7 @@ export default function ServicePage({ serviceId }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative rounded-3xl border border-cream-300 bg-cream-100 p-7"
+                className="relative rounded-[3px] border border-cream-300 bg-cream-100 p-7"
               >
                 <span className="font-display text-6xl font-bold tabular-nums text-primary-700">{p.step}</span>
                 <h3 className="mt-3 font-title text-h3 font-semibold text-primary-700">{p.title}</h3>
@@ -179,7 +179,7 @@ export default function ServicePage({ serviceId }) {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-                className="group aspect-square overflow-hidden rounded-2xl border border-cream-300 bg-gradient-to-br from-primary-700 to-primary-600"
+                className="group aspect-square overflow-hidden rounded-[3px] border border-cream-300 bg-gradient-to-br from-primary-700 to-primary-600"
               >
                 <img
                   src={img}
@@ -205,7 +205,7 @@ export default function ServicePage({ serviceId }) {
           <Reveal variant="scale">
             <button
               onClick={() => setVideoOpen(true)}
-              className="group relative block aspect-video w-full overflow-hidden rounded-3xl border border-cream-300 bg-gradient-to-br from-primary-700 to-primary-600 shadow-soft"
+              className="group relative block aspect-video w-full overflow-hidden rounded-[3px] border border-cream-300 bg-gradient-to-br from-primary-700 to-primary-600 shadow-soft"
             >
               <img
                 src={service.gallery[0]}

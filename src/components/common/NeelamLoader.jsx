@@ -39,7 +39,6 @@ export default function NeelamLoader() {
               src="/logo.webp"
               alt="Neelam Films"
               className="h-20 w-auto"
-              style={{ filter: 'drop-shadow(0 8px 20px rgba(122,14,44,.18))' }}
               animate={{ scale: [1, 0.955, 1], opacity: [1, 0.82, 1] }}
               transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
             />

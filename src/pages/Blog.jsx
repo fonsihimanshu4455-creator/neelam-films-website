@@ -39,7 +39,7 @@ export default function Blog() {
                 >
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-cream-300 bg-cream-100 transition duration-500 hover:border-primary-700/40 hover:shadow-soft"
+                    className="group flex h-full flex-col overflow-hidden rounded-[3px] border border-cream-300 bg-cream-100 transition duration-500 hover:border-primary-700/40 hover:shadow-soft"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <img

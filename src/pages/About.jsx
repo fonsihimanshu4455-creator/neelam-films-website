@@ -87,7 +87,7 @@ export default function About() {
                 >
                   <div className="absolute left-4 top-2 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-night-900 bg-gold-400 shadow md:left-1/2" />
                   <div className={`ml-10 md:ml-0 md:w-1/2 ${i % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'}`}>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-gold-400/50 hover:shadow-soft">
+                    <div className="rounded-[3px] border border-white/10 bg-white/5 p-5 transition hover:border-gold-400/50 hover:shadow-soft">
                       <span className="font-display text-2xl font-bold tabular-nums text-gold-400">{t.year}</span>
                       <h3 className="mt-1 font-title text-h3 font-semibold text-white">{t.title}</h3>
                       <p className="mt-1 text-sm text-slate-400">{t.desc}</p>
@@ -114,13 +114,13 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`relative overflow-hidden rounded-3xl p-9 shadow-soft ${
+              className={`relative overflow-hidden rounded-[3px] p-9 shadow-soft ${
                 b.blue
                   ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white'
                   : 'border border-white/10 bg-night-800'
               }`}
             >
-              <span className={`flex h-14 w-14 items-center justify-center rounded-2xl ${b.blue ? 'bg-white/15 text-white' : 'bg-gold-400/10 text-gold-400'}`}>
+              <span className={`flex h-14 w-14 items-center justify-center rounded-[3px] ${b.blue ? 'bg-white/15 text-white' : 'bg-gold-400/10 text-gold-400'}`}>
                 <b.icon size={28} />
               </span>
               <h3 className={`mt-5 font-title text-h3 font-semibold ${b.blue ? 'text-white' : 'text-white'}`}>
@@ -140,12 +140,12 @@ export default function About() {
             <SectionHeader eyebrow="Leadership" title="Meet our founder" />
           </div>
           <Reveal>
-            <div className="grid items-center gap-8 rounded-3xl border border-white/10 bg-white/5 p-8 md:grid-cols-[auto,1fr] md:p-12">
+            <div className="grid items-center gap-8 rounded-[3px] border border-white/10 bg-white/5 p-8 md:grid-cols-[auto,1fr] md:p-12">
               <img
                 src={founder.avatar}
                 alt={founder.name}
                 loading="lazy"
-                className="mx-auto h-44 w-44 rounded-3xl border-2 border-gold-400 object-cover shadow-soft"
+                className="mx-auto h-44 w-44 rounded-[3px] border-2 border-gold-400 object-cover shadow-soft"
               />
               <div>
                 <Quote className="mb-3 text-gold-400" size={32} />

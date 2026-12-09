@@ -129,13 +129,13 @@ export default function Navbar() {
           >
             <div className="flex flex-col gap-1 px-5 py-5">
               {NAV_LINKS.map((l) => (
-                <NavLink key={l.to} to={l.to} className="rounded-lg px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100">
+                <NavLink key={l.to} to={l.to} className="rounded-[3px] px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100">
                   {l.label}
                 </NavLink>
               ))}
               <button
                 onClick={() => setServicesOpen((s) => !s)}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100"
+                className="flex items-center justify-between rounded-[3px] px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100"
               >
                 Services
                 <ChevronDown size={16} className={servicesOpen ? 'rotate-180' : ''} />
@@ -149,15 +149,15 @@ export default function Navbar() {
                     className="overflow-hidden pl-4"
                   >
                     {services.map((s) => (
-                      <Link key={s.id} to={s.slug} className="block rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-cream-100 hover:text-primary-700">
+                      <Link key={s.id} to={s.slug} className="block rounded-[3px] px-3 py-2 text-sm text-ink-700 hover:bg-cream-100 hover:text-primary-700">
                         {s.title}
                       </Link>
                     ))}
                   </motion.div>
                 )}
               </AnimatePresence>
-              <NavLink to="/blog" className="rounded-lg px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100">Blog</NavLink>
-              <NavLink to="/contact" className="rounded-lg px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100">Contact</NavLink>
+              <NavLink to="/blog" className="rounded-[3px] px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100">Blog</NavLink>
+              <NavLink to="/contact" className="rounded-[3px] px-3 py-2.5 font-medium text-ink-900 hover:bg-cream-100">Contact</NavLink>
               <Button to="/contact" className="mt-2 w-full">Get a quote</Button>
             </div>
           </motion.div>
