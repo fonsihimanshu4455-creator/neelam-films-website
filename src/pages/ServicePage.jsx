@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Check, Play, ArrowRight, Phone, MessageCircle } from 'lucide-react'
+import { Play, ArrowRight, Phone, MessageCircle } from 'lucide-react'
 import { useData } from '../context/DataContext'
 import Seo from '../components/common/Seo'
 import PageHero from '../components/common/PageHero'
@@ -13,6 +13,7 @@ import Reveal from '../components/common/Reveal'
 import Faq from '../components/common/Faq'
 import { faqSchema } from '../lib/faqSchema'
 import { telHref, waHref } from '../lib/contactLinks'
+import PricingCards from '../components/services/PricingCards'
 import EquipmentGrid from '../components/services/EquipmentGrid'
 
 /**
@@ -224,58 +225,7 @@ export default function ServicePage({ serviceId }) {
       )}
 
       {/* Pricing */}
-      {service.pricing && service.pricing.length > 0 && (
-        <section className="border-t border-cream-300 bg-cream-100 px-5 py-24 md:px-8 md:py-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-14 flex justify-center text-center">
-              <SectionHeader
-                eyebrow="Pricing"
-                title="Transparent packages"
-                subtitle="Indicative starting prices. Contact us for a custom quote."
-              />
-            </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {service.pricing.map((p, i) => (
-                <motion.div
-                  key={p.name}
-                  initial={false}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`flex flex-col rounded-3xl border p-8 ${
-                    i === 1
-                      ? 'border-primary-700 bg-primary-700/5'
-                      : 'border-cream-300 bg-cream-100 shadow-sm'
-                  }`}
-                >
-                  <h3 className="font-title text-h3 font-semibold text-primary-700">{p.name}</h3>
-                  <div className="mt-3 flex items-end gap-1">
-                    <span className="font-display text-3xl font-bold tabular-nums text-primary-700">{p.price}</span>
-                    <span className="mb-1 text-sm text-ink-700">/ {p.unit}</span>
-                  </div>
-                  <ul className="mt-6 flex-1 space-y-3">
-                    {p.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm text-ink-700">
-                        <Check size={16} className="text-primary-700" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    to={`/contact?service=${encodeURIComponent(service.title)}&message=${encodeURIComponent(
-                      `Hi Neelam Films, I'm interested in the "${p.name}" package (${p.price} / ${p.unit}) for ${service.title}. Please share more details.`
-                    )}`}
-                    variant={i === 1 ? 'primary' : 'outline'}
-                    className="mt-7 w-full"
-                  >
-                    Book now
-                  </Button>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {service.pricing?.length > 0 && <PricingCards service={service} />}
 
       {/* Enquiry CTA (shown when a service has no pricing table, e.g. Podcast) */}
       {(!service.pricing || service.pricing.length === 0) && (
