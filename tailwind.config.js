@@ -18,49 +18,51 @@ export default {
           900: '#4f0f22',
           950: '#2c0712',
         },
-        // Premium gold
+        // Gold: small marks on dark (Ink) backgrounds only
         gold: {
           200: '#f3dfae',
-          300: '#e7c06a', // light gold
-          400: '#d4a24b', // premium gold
+          300: '#e7c06a',
+          400: '#d4a24b', // brand gold
           500: '#c08a2f',
           600: '#a5751f',
           700: '#835c18',
         },
-        // Matte-black text scale
+        // Ink (dark sections) + Grey (body text)
         ink: {
-          950: '#111111',
-          900: '#222222', // matte black text
-          800: '#333333',
-          700: '#666666', // secondary text
-          600: '#888888',
+          950: '#120a0d', // Ink
+          900: '#1f1418', // text on light
+          800: '#3a2f33',
+          700: '#5e5458', // Grey body text
+          600: '#6f6468', // muted text (AA on Bone)
         },
-        // Warm light surfaces (light theme)
+        // Bone light surfaces
         cream: {
-          50: '#ffffff',
-          100: '#fbf8f4', // soft/cream
-          200: '#f3ebe0',
-          300: '#eae1d4', // borders
+          50: '#faf7f2',
+          100: '#f3eee7', // Bone
+          200: '#e9e2d8',
+          300: '#d9cfc3', // hairlines
         },
+        bone: '#f3eee7',
         // Dark theme surfaces
         night: {
-          950: '#140710',
-          900: '#1b0a11', // dark bg
-          800: '#22101a', // dark cards
-          700: '#2e1620',
-          600: '#3a1c29',
+          950: '#120a0d',
+          900: '#120a0d', // Ink
+          800: '#1d1316',
+          700: '#2a1e22',
+          600: '#3a2c31',
         },
         dark: {
-          900: '#1b0a11',
-          800: '#22101a',
-          700: '#2e1620',
+          900: '#120a0d',
+          800: '#1d1316',
+          700: '#2a1e22',
         },
       },
       fontFamily: {
-        sans: ['Sora', 'Inter', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
-        heading: ['Sora', 'Inter', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        display: ['Archivo', '"Arial Narrow"', 'sans-serif'],
+        heading: ['Archivo', '"Arial Narrow"', 'sans-serif'],
+        serif: ['Archivo', '"Arial Narrow"', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
         tightest: '-0.04em',

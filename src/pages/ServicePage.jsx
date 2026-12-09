@@ -119,14 +119,14 @@ export default function ServicePage({ serviceId }) {
             {(service.offers || []).map((o, i) => (
               <motion.div
                 key={o.title}
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="group rounded-3xl border border-cream-300 bg-cream-100 p-7 shadow-sm transition hover:border-gold-400/50 hover:shadow-soft"
+                className="group rounded-3xl border border-cream-300 bg-cream-100 p-7 shadow-sm transition hover:border-primary-700/40 hover:shadow-soft"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-400/10 text-gold-400 transition group-hover:bg-gold-400 group-hover:text-ink-900">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-700/10 text-primary-700 transition group-hover:bg-primary-700 group-hover:text-bone">
                   <Icon name={service.icon} size={24} />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-bold text-primary-700">{o.title}</h3>
@@ -154,13 +154,13 @@ export default function ServicePage({ serviceId }) {
             {(service.process || []).map((p, i) => (
               <motion.div
                 key={p.step}
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="relative rounded-3xl border border-cream-300 bg-cream-100 p-7"
               >
-                <span className="font-display text-6xl font-extrabold text-gold-400/25">{p.step}</span>
+                <span className="font-display text-6xl font-extrabold text-primary-700/30">{p.step}</span>
                 <h3 className="mt-3 font-display text-lg font-bold text-primary-700">{p.title}</h3>
                 <p className="mt-2 text-sm text-ink-700">{p.desc}</p>
               </motion.div>
@@ -180,7 +180,7 @@ export default function ServicePage({ serviceId }) {
             {service.gallery.map((img, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={false}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
@@ -220,7 +220,7 @@ export default function ServicePage({ serviceId }) {
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-ink-900/30" />
-              <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-gold-400 shadow-glow transition group-hover:scale-110">
+              <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary-700 transition group-hover:scale-110">
                 <Play size={32} fill="currentColor" />
               </span>
             </button>
@@ -244,25 +244,25 @@ export default function ServicePage({ serviceId }) {
               {service.pricing.map((p, i) => (
                 <motion.div
                   key={p.name}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className={`flex flex-col rounded-3xl border p-8 ${
                     i === 1
-                      ? 'border-gold-400 bg-gold-400/10 shadow-soft'
+                      ? 'border-primary-700 bg-primary-700/5'
                       : 'border-cream-300 bg-cream-100 shadow-sm'
                   }`}
                 >
                   <h3 className="font-display text-lg font-bold text-primary-700">{p.name}</h3>
                   <div className="mt-3 flex items-end gap-1">
-                    <span className="font-display text-3xl font-extrabold text-gradient">{p.price}</span>
+                    <span className="font-display text-3xl font-extrabold text-primary-700">{p.price}</span>
                     <span className="mb-1 text-sm text-ink-700">/ {p.unit}</span>
                   </div>
                   <ul className="mt-6 flex-1 space-y-3">
                     {p.features.map((f) => (
                       <li key={f} className="flex items-center gap-2 text-sm text-ink-700">
-                        <Check size={16} className="text-gold-400" />
+                        <Check size={16} className="text-primary-700" />
                         {f}
                       </li>
                     ))}
@@ -336,7 +336,7 @@ export default function ServicePage({ serviceId }) {
                 <div
                   key={i}
                   className={`overflow-hidden rounded-2xl border transition ${
-                    isOpen ? 'border-gold-400/60 bg-cream-100' : 'border-cream-300 bg-cream-100'
+                    isOpen ? 'border-primary-700/40 bg-cream-100' : 'border-cream-300 bg-cream-100'
                   }`}
                 >
                   <button
@@ -346,7 +346,7 @@ export default function ServicePage({ serviceId }) {
                     <span className="font-heading text-base font-semibold text-primary-700">{f.q}</span>
                     <ChevronDown
                       size={20}
-                      className={`shrink-0 text-gold-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                      className={`shrink-0 text-primary-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
                   <AnimatePresence initial={false}>

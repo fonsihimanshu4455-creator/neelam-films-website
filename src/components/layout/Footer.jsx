@@ -1,6 +1,5 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, Phone, Mail, Send, ArrowUpRight } from 'lucide-react'
+import { MapPin, Phone, Mail } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import Logo from '../common/Logo'
 
@@ -49,143 +48,90 @@ const GmailLogo = () => (
 export default function Footer() {
   const { data } = useData()
   const { contact, services } = data
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
 
-  const handleSubscribe = (e) => {
-    e.preventDefault()
-    if (email) {
-      setSubscribed(true)
-      setEmail('')
-      setTimeout(() => setSubscribed(false), 3000)
-    }
-  }
+  const socials = [
+    { Logo: InstagramLogo, href: contact.instagramUrl, label: 'Instagram' },
+    { Logo: WhatsAppLogo, href: `https://wa.me/${contact.whatsapp}`, label: 'WhatsApp' },
+    { Logo: GmailLogo, href: `mailto:${contact.email}`, label: 'Email' },
+  ]
 
   return (
-    <footer className="relative overflow-hidden border-t border-cream-300 bg-cream-100 text-ink-700">
-      <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-primary-600/5 blur-[120px]" />
-      {/* Giant brand wordmark */}
-      <div className="pointer-events-none relative select-none overflow-hidden">
-        <p className="-mb-4 whitespace-nowrap text-center font-display text-[18vw] leading-none text-primary-700/[0.05] md:-mb-8">
-          NEELAM FILMS
-        </p>
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-5 py-16 md:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* About */}
-          <div>
-            <Logo className="h-32 w-auto" />
-            <p className="mt-5 text-sm leading-relaxed text-ink-700">
-              Delhi's trusted production house & live event specialists since 1995. Three decades of
-              crafting stories that move and events that matter.
-            </p>
-            <div className="mt-6 flex gap-3">
-              {[
-                { Logo: InstagramLogo, href: contact.instagramUrl, label: 'Instagram' },
-                { Logo: WhatsAppLogo, href: `https://wa.me/${contact.whatsapp}`, label: 'WhatsApp' },
-                { Logo: GmailLogo, href: `mailto:${contact.email}`, label: 'Email' },
-              ].map((s) => (
+    <footer className="border-t border-cream-300 bg-bone text-ink-700">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Logo className="h-28 w-auto" />
+          <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed">
+            Production house and live-event crew in Delhi since 1995.
+          </p>
+          <ul className="mt-6 flex gap-3">
+            {socials.map((s) => (
+              <li key={s.label}>
                 <a
-                  key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="block rounded-xl shadow-soft transition hover:-translate-y-0.5 hover:shadow-glow"
+                  className="block rounded-xl transition-transform hover:-translate-y-0.5"
                 >
                   <s.Logo />
                 </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick links — Admin removed */}
-          <div>
-            <h4 className="mb-5 font-display text-sm font-semibold uppercase tracking-wider text-primary-700">
-              Explore
-            </h4>
-            <ul className="space-y-3 text-sm">
-              {[
-                { label: 'Home', to: '/' },
-                { label: 'About Us', to: '/about' },
-                { label: 'Blog', to: '/blog' },
-                { label: 'Contact', to: '/contact' },
-              ].map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="text-ink-700 transition hover:text-primary-700">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="mb-5 font-display text-sm font-semibold uppercase tracking-wider text-primary-700">
-              Services
-            </h4>
-            <ul className="space-y-3 text-sm">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <Link to={s.slug} className="text-ink-700 transition hover:text-primary-700">
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact + newsletter */}
-          <div>
-            <h4 className="mb-5 font-display text-sm font-semibold uppercase tracking-wider text-primary-700">
-              Get in touch
-            </h4>
-            <ul className="space-y-4 text-sm text-ink-700">
-              <li className="flex gap-3">
-                <MapPin size={17} className="mt-0.5 shrink-0 text-gold-500" />
-                <span>{contact.address}</span>
               </li>
-              <li className="flex gap-3">
-                <Phone size={17} className="shrink-0 text-gold-500" />
-                <a href={`tel:${contact.phoneRaw}`} className="hover:text-primary-700">{contact.phone}</a>
-              </li>
-              <li className="flex gap-3">
-                <Mail size={17} className="shrink-0 text-gold-500" />
-                <a href={`mailto:${contact.email}`} className="hover:text-primary-700">{contact.email}</a>
-              </li>
-            </ul>
+            ))}
+          </ul>
+        </div>
 
-            <form onSubmit={handleSubscribe} className="mt-6">
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email for updates"
-                  className="w-full rounded-full border border-cream-300 bg-white px-4 py-2.5 text-sm text-ink-900 placeholder-ink-600 outline-none focus:border-gold-400"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-grad text-ink-900 transition hover:brightness-105"
-                >
-                  <Send size={15} />
-                </button>
-              </div>
-              {subscribed && <p className="mt-2 text-xs text-primary-700">Thanks for subscribing! 🎉</p>}
-            </form>
-          </div>
+        <nav aria-label="Footer" className="lg:col-span-2">
+          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink-950">Explore</h2>
+          <ul className="mt-4 space-y-3 text-[15px]">
+            {[
+              { label: 'Home', to: '/' },
+              { label: 'About us', to: '/about' },
+              { label: 'Work', to: '/portfolio' },
+              { label: 'Blog', to: '/blog' },
+              { label: 'Contact', to: '/contact' },
+            ].map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="transition-colors hover:text-primary-700">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-3">
+          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink-950">Services</h2>
+          <ul className="mt-4 space-y-3 text-[15px]">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link to={s.slug} className="transition-colors hover:text-primary-700">{s.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-3">
+          <h2 className="font-sans text-[15px] font-semibold tracking-normal text-ink-950">Studio &amp; office</h2>
+          <ul className="mt-4 space-y-4 text-[15px]">
+            <li className="flex gap-3">
+              <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
+              <span>{contact.address}</span>
+            </li>
+            <li className="flex gap-3">
+              <Phone size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
+              <a href={`tel:${contact.phoneRaw}`} className="font-mono hover:text-primary-700">{contact.phone}</a>
+            </li>
+            <li className="flex gap-3">
+              <Mail size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary-700" />
+              <a href={`mailto:${contact.email}`} className="break-all hover:text-primary-700">{contact.email}</a>
+            </li>
+            {contact.hours && <li className="pl-[30px]">{contact.hours}</li>}
+          </ul>
         </div>
       </div>
 
-      <div className="relative border-t border-cream-300">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-ink-700 md:flex-row md:px-8">
-          <p>© {new Date().getFullYear()} Neelam Films. All rights reserved.</p>
-          <p className="flex items-center gap-1">Crafted in Delhi <ArrowUpRight size={12} /></p>
-        </div>
+      <div className="border-t border-cream-300">
+        <p className="mx-auto max-w-7xl px-5 py-6 text-sm md:px-8">
+          © {new Date().getFullYear()} Neelam Films. All rights reserved.
+        </p>
       </div>
     </footer>
   )

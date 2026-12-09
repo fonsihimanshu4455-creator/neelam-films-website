@@ -1,67 +1,43 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import Button from './Button'
 
 /**
- * Cinematic full-bleed CTA banner with a parallax image & blue-tinted overlay.
+ * Closing Burgundy field: the three ways to reach the crew.
+ * (`image` is still accepted from older callers but no longer drawn.)
  */
 export default function CTASection({
-  title = "Let's create something unforgettable",
-  subtitle = 'Tell us about your project and get a free, no-obligation quote within 24 hours.',
-  image = 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1800&q=80',
+  title = 'Tell us what you’re shooting.',
+  subtitle = 'Send the date, the place and what you need. We send a free quote within 24 hours.',
 }) {
   const { data } = useData()
   const contact = data.contact
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%'])
 
   return (
-    <section ref={ref} className="relative overflow-hidden">
-      <motion.img
-        src={image}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        style={{ y }}
-        className="absolute inset-0 h-[125%] w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-ink-950/75" />
-      <div className="absolute inset-0 bg-gradient-to-br from-primary-700/70 via-primary-900/40 to-transparent" />
-      <div className="pattern-diamond-dark absolute inset-0 opacity-70" />
-
-      <div className="relative z-10 mx-auto max-w-4xl px-5 py-28 text-center md:py-36">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-gold-400">
-            <span className="h-px w-8 bg-white/50" /> Let's talk
-          </span>
-          <h2 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-extrabold leading-tight text-white md:text-6xl">
+    <section className="bg-primary-700">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <h2 className="max-w-[16ch] text-[clamp(2.5rem,5.6vw,5rem)] font-extrabold uppercase leading-[0.92] !text-bone">
             {title}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-slate-200 md:text-lg">{subtitle}</p>
+          <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-primary-50">{subtitle}</p>
+        </div>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button to="/contact" variant="white">
-              Get a free quote
-              <ArrowRight size={18} />
-            </Button>
-            <Button
-              href={`tel:${contact.phoneRaw}`}
-              variant="outline"
-              className="border-white/40 text-white before:bg-white hover:text-gold-400"
-            >
-              <Phone size={16} />
-              {contact.phone}
+        <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">
+          <a
+            href={`tel:${contact.phoneRaw}`}
+            className="inline-flex items-center gap-3 font-mono text-[clamp(1.5rem,2.6vw,2.25rem)] text-bone underline decoration-bone/40 underline-offset-8 transition-colors hover:decoration-bone"
+          >
+            <Phone size={24} aria-hidden="true" />
+            {contact.phone}
+          </a>
+          <div className="flex flex-wrap gap-3">
+            <Button to="/contact" variant="white">Get a quote</Button>
+            <Button href={`https://wa.me/${contact.whatsapp}?text=Hi%20Neelam%20Films`} variant="dark">
+              WhatsApp us
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

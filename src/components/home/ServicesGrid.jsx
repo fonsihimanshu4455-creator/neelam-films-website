@@ -1,90 +1,124 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useData } from '../../context/DataContext'
-import Reveal from '../common/Reveal'
-import Icon from '../common/Icon'
+
+// Presentation groups. Any service added later in admin lands in Digital.
+const GROUPS = [
+  { name: 'Production', ids: ['production', 'live-events', 'live-streaming'] },
+  { name: 'Studios', ids: ['recording-studio', 'podcast', 'equipment-rental'] },
+]
 
 /**
- * Services as a modern dark card grid — image + icon + title, blue hover glow.
+ * Photo slot with a fixed frame: any photo the owner sends (16:10 or larger)
+ * crops to fit, so swapping photos never moves the layout.
+ */
+function Frame({ src, alt, className = '' }) {
+  return (
+    <div className={`relative overflow-hidden bg-ink-950 ${className}`}>
+      {src && <img src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+    </div>
+  )
+}
+
+function Row({ s, size }) {
+  const big = size === 'lg'
+  return (
+    <li className="border-t border-cream-300 first:border-t-0">
+      <Link
+        to={s.slug}
+        className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-5 outline-offset-4 md:py-6"
+      >
+        <span
+          className={`font-display font-bold uppercase leading-none text-ink-950 transition-colors group-hover:text-primary-700 ${
+            big ? 'text-[clamp(2rem,3.6vw,3.25rem)]' : 'text-[clamp(1.6rem,2.6vw,2.25rem)]'
+          }`}
+        >
+          {s.title}
+        </span>
+        <ArrowRight
+          size={big ? 26 : 22}
+          aria-hidden="true"
+          className="translate-y-1 text-primary-700 transition-transform duration-200 group-hover:translate-x-1"
+        />
+        <span className="col-span-2 mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-700 md:text-base">
+          {s.short}
+        </span>
+      </Link>
+    </li>
+  )
+}
+
+/**
+ * Services as three groups, read like a credits list: Production leads at full
+ * size with the big frame, Studios sits smaller, Digital closes as one line.
  */
 export default function ServicesGrid() {
   const { data } = useData()
   const services = data.services
+  const byId = Object.fromEntries(services.map((s) => [s.id, s]))
+  const grouped = new Set(GROUPS.flatMap((g) => g.ids))
+  const [production, studios] = GROUPS.map((g) => g.ids.map((id) => byId[id]).filter(Boolean))
+  const digital = services.filter((s) => !grouped.has(s.id))
+  const lead = production[0]
 
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
-      <div className="pattern-dots-dark pointer-events-none absolute inset-0 opacity-40" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[46rem] -translate-x-1/2 rounded-full bg-primary-600/10 blur-[130px]" />
+    <section className="bg-bone py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <h2 className="max-w-[18ch] text-[clamp(2.5rem,5.4vw,4.75rem)] font-extrabold uppercase leading-[0.92]">
+          One crew, from the shoot to the stream.
+        </h2>
 
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Reveal>
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-gold-400">
-                <span className="h-px w-8 bg-gold-400" /> What we do
-              </span>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="mt-4 max-w-2xl font-display text-5xl uppercase leading-[0.95] tracking-tight text-primary-700 md:text-7xl">
-                Everything under <span className="text-gradient">one roof</span>
-              </h2>
-            </Reveal>
+        {/* Production: the lead group */}
+        <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
+          {/* Real photo slot: production.jpg (send a real on-set photo) */}
+          <Frame src={lead?.image} alt="" className="aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]" />
+          <div className="lg:col-span-5">
+            <h3 className="font-sans text-lg font-semibold tracking-normal text-primary-700">
+              Production
+            </h3>
+            <ul className="mt-2">
+              {production.map((s) => <Row key={s.id} s={s} size="lg" />)}
+            </ul>
           </div>
-          <Reveal delay={0.15}>
-            <p className="max-w-sm text-ink-700">
-              From cinematic production & live events to websites, apps and digital growth — one
-              trusted partner for every story.
-            </p>
-          </Reveal>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Link
-                to={s.slug}
-                data-cursor
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-cream-300 bg-cream-100 transition duration-500 hover:border-gold-400/50 hover:bg-cream-200"
-              >
-                {/* image */}
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    src={s.image}
-                    alt={s.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-110 group-hover:opacity-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/35 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-cream-300 bg-ink-950/70 text-gold-300 backdrop-blur-sm">
-                    <Icon name={s.icon} size={20} />
-                  </span>
-                  <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 text-ink-900 opacity-0 transition duration-500 group-hover:opacity-100">
-                    <ArrowUpRight size={16} />
-                  </span>
-                </div>
+        {/* Studios: smaller, frame on the right */}
+        <div className="mt-20 grid gap-10 md:mt-28 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <h3 className="font-sans text-lg font-semibold tracking-normal text-primary-700">
+              Studios
+            </h3>
+            <ul className="mt-2">
+              {studios.map((s) => <Row key={s.id} s={s} size="md" />)}
+            </ul>
+          </div>
+          {/* Real photo slot: recording-studio.jpg (send a photo of the studio) */}
+          <Frame
+            src={studios[0]?.image}
+            alt=""
+            className="aspect-[16/10] lg:col-span-5 lg:col-start-8 lg:self-center"
+          />
+        </div>
 
-                {/* body */}
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="font-display text-xs text-gold-400">0{i + 1}</span>
-                  <h3 className="mt-1 font-heading text-xl font-bold text-primary-700 transition group-hover:text-gold-300">
+        {/* Digital: last, one quiet line */}
+        {digital.length > 0 && (
+          <div className="mt-20 border-t border-cream-300 pt-8 md:mt-28">
+            <p className="text-[15px] font-semibold text-ink-700">Also from our team</p>
+            <ul className="mt-3 flex flex-wrap gap-x-10 gap-y-3">
+              {digital.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    to={s.slug}
+                    className="group inline-flex items-center gap-2 text-lg font-semibold text-ink-950 underline decoration-cream-300 decoration-2 underline-offset-[6px] transition-colors hover:text-primary-700 hover:decoration-primary-700"
+                  >
                     {s.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-ink-700">{s.short}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-ink-700 transition group-hover:text-gold-400">
-                    Explore <ArrowUpRight size={14} />
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+                    <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )

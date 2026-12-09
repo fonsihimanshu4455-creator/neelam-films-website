@@ -76,7 +76,7 @@ export default function Contact() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
           {/* Form */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -99,7 +99,7 @@ export default function Contact() {
                   value={form.service}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm text-ink-900 outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
+                  className="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm text-ink-900 outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-700/20"
                 >
                   <option value="">Select a service</option>
                   {services.map((s) => (
@@ -119,7 +119,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell us about your project..."
-                  className="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm text-ink-900 placeholder-slate-400 outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
+                  className="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm text-ink-900 placeholder-slate-400 outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-700/20"
                 />
               </div>
 
@@ -128,7 +128,7 @@ export default function Contact() {
                 disabled={sending}
                 whileHover={{ scale: sending ? 1 : 1.02 }}
                 whileTap={{ scale: sending ? 1 : 0.98 }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gold-400 py-3.5 text-sm font-semibold text-ink-900 shadow-glow transition hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-70"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-primary-700 py-3.5 text-[15px] font-semibold text-bone transition hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {sending ? (
                   <>
@@ -158,7 +158,7 @@ export default function Contact() {
 
           {/* Info + map */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -227,7 +227,7 @@ function Field({ label, name, type = 'text', value, onChange, required }) {
         value={value}
         onChange={onChange}
         required={required}
-        className="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm text-ink-900 outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
+        className="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm text-ink-900 outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-700/20"
       />
     </div>
   )
@@ -240,7 +240,7 @@ function InfoRow({ icon: IconCmp, label, value, href }) {
         <IconCmp size={18} />
       </span>
       <div>
-        <p className="text-xs uppercase tracking-wider text-gold-300">{label}</p>
+        <p className="text-sm text-gold-300">{label}</p>
         <p className="text-white">{value}</p>
       </div>
     </div>

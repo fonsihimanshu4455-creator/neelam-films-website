@@ -1,14 +1,36 @@
 {
   "videoId": "wOnpuGu5pkU",
   "eyebrow": "Since 1995 • Delhi NCR",
-  "headline": "Stories That Move. Events That Matter.",
-  "subheadline": "Delhi's Trusted Production House & Live Event Specialists for over 30 years. From cinematic TVCs to grand live productions — we bring vision to life.",
-  "primaryCta": { "label": "Get a Free Quote", "link": "/contact" },
-  "secondaryCta": { "label": "View Our Work", "link": "/portfolio" },
+  "headline": "Behind the camera in Delhi since 1995.",
+  "subheadline": "Films, live events, streaming and studio sessions for brands, temples, artists and companies across Delhi NCR.",
+  "primaryCta": {
+    "label": "Get a quote",
+    "link": "/contact"
+  },
+  "secondaryCta": {
+    "label": "View Our Work",
+    "link": "/portfolio"
+  },
   "stats": [
-    { "value": 30, "suffix": "+", "label": "Years of Legacy" },
-    { "value": 3000, "suffix": "+", "label": "Projects Delivered" },
-    { "value": 500, "suffix": "+", "label": "Happy Clients" },
-    { "value": 50, "suffix": "+", "label": "Awards Won" }
+    {
+      "value": 30,
+      "suffix": "+",
+      "label": "Years in Delhi"
+    },
+    {
+      "value": 3000,
+      "suffix": "+",
+      "label": "Projects delivered"
+    },
+    {
+      "value": 500,
+      "suffix": "+",
+      "label": "Clients"
+    },
+    {
+      "value": 50,
+      "suffix": "+",
+      "label": "Awards"
+    }
   ]
 }

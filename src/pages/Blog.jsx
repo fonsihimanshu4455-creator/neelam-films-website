@@ -32,14 +32,14 @@ export default function Blog() {
               {posts.map((post, i) => (
                 <motion.article
                   key={post.slug}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
                 >
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-cream-300 bg-cream-100 transition duration-500 hover:border-gold-400/50 hover:shadow-soft"
+                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-cream-300 bg-cream-100 transition duration-500 hover:border-primary-700/40 hover:shadow-soft"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <img
@@ -57,11 +57,11 @@ export default function Blog() {
                       <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-ink-600">
                         <span>{post.readTime}</span>
                       </div>
-                      <h2 className="mt-2 font-display text-xl font-bold leading-snug text-primary-700 transition group-hover:text-gold-500">
+                      <h2 className="mt-2 font-display text-xl font-bold leading-snug text-primary-700 transition group-hover:text-primary-800">
                         {post.title}
                       </h2>
                       <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-700">{post.excerpt}</p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-ink-700 transition group-hover:text-gold-500">
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-ink-700 transition group-hover:text-primary-800">
                         Read article <ArrowUpRight size={14} />
                       </span>
                     </div>

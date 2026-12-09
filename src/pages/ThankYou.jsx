@@ -28,9 +28,6 @@ export default function ThankYou() {
   return (
     <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-5 py-24 md:px-8">
       <Seo title="Thank You — Neelam Films" noindex />
-      {/* soft brand glows */}
-      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-gold-400/10 blur-[130px]" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-primary-600/10 blur-[130px]" />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -38,11 +35,10 @@ export default function ThankYou() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto max-w-xl text-center"
       >
-        <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary-600 to-primary-800 shadow-glow">
+        <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-primary-700">
           <CheckCircle2 size={40} className="text-white" />
         </div>
 
-        <span className="text-xs font-bold uppercase tracking-[0.3em] text-gold-400">Message received</span>
         <h1 className="mt-4 font-display text-4xl font-bold text-primary-700 md:text-5xl">
           Thank you!
         </h1>
@@ -63,7 +59,7 @@ export default function ThankYou() {
           </a>
           <a
             href={`tel:${contact.phoneRaw}`}
-            className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3 text-sm font-semibold text-primary-700 transition hover:border-gold-400"
+            className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3 text-sm font-semibold text-primary-700 transition hover:border-primary-700"
           >
             <Phone size={18} /> {contact.phone}
           </a>

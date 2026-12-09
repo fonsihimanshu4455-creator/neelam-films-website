@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import { DataProvider } from './context/DataContext'
 import { AuthProvider } from './context/AuthContext'
@@ -17,6 +17,7 @@ import Contact from './pages/Contact'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import ThankYou from './pages/ThankYou'
+import Portfolio from './pages/Portfolio'
 import NotFound from './pages/NotFound'
 
 // Admin pages
@@ -54,7 +55,7 @@ export default function App() {
               <Route path="/services/web-development" element={<ServicePage serviceId="web-development" />} />
               <Route path="/services/app-development" element={<ServicePage serviceId="app-development" />} />
               {/* Portfolio page hidden until real work is added — redirect to home */}
-              <Route path="/portfolio" element={<Navigate to="/" replace />} />
+              <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />

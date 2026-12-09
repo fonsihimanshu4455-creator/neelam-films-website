@@ -92,7 +92,7 @@ export default function BlogPost() {
                   <ul key={i} className="space-y-2.5 pl-1">
                     {block.items.map((it, j) => (
                       <li key={j} className="flex gap-3 text-[15px] leading-relaxed text-ink-800">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-700" />
                         <span>{it}</span>
                       </li>
                     ))}
@@ -128,10 +128,10 @@ export default function BlogPost() {
                 {faqs.map((f, i) => {
                   const isOpen = openFaq === i
                   return (
-                    <div key={i} className={`overflow-hidden rounded-2xl border ${isOpen ? 'border-gold-400/60' : 'border-cream-300'} bg-cream-100`}>
+                    <div key={i} className={`overflow-hidden rounded-2xl border ${isOpen ? 'border-primary-700/40' : 'border-cream-300'} bg-cream-100`}>
                       <button onClick={() => setOpenFaq(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
                         <span className="font-heading text-base font-semibold text-primary-700">{f.q}</span>
-                        <ChevronDown size={20} className={`shrink-0 text-gold-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown size={20} className={`shrink-0 text-primary-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                       </button>
                       <AnimatePresence initial={false}>
                         {isOpen && (

@@ -24,6 +24,7 @@ export default function ContactEditor() {
         <div className="grid gap-5 md:grid-cols-2">
           <TextField label="Instagram Handle" value={draft.instagram} onChange={(v) => set('instagram', v)} />
           <TextField label="Instagram URL" value={draft.instagramUrl} onChange={(v) => set('instagramUrl', v)} />
+          <TextField label="YouTube Channel URL (Work page link)" value={draft.youtubeUrl || ''} onChange={(v) => set('youtubeUrl', v)} />
         </div>
         <TextArea label="Address" value={draft.address} onChange={(v) => set('address', v)} />
         <TextField label="Working Hours" value={draft.hours} onChange={(v) => set('hours', v)} />
