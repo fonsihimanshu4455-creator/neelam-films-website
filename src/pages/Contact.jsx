@@ -172,6 +172,8 @@ function validate(step, f, groups) {
 }
 
 /** Every answer as { label, value, step }: drives the review list and the sheet message. */
+// Rental has fixed per-day rates per item, so budget is only asked for the other services
+const askBudget = (groups) => groups.some((g) => g !== 'rental')
 function answers(f, groups) {
   const has = (g) => groups.includes(g)
   const list = (a) => a.join(', ')
@@ -199,7 +201,7 @@ function answers(f, groups) {
     has('growth') && { step: 1, label: 'Help with', value: list(f.growthNeeds) },
     has('growth') && { step: 1, label: 'Start by', value: nice(f.growthStart) },
     has('other') && { step: 1, label: 'Looking for', value: f.otherWhat },
-    { step: 1, label: 'Budget', value: f.budget ? `₹${inr(f.budget)}` : "Not sure yet / let's discuss" },
+    askBudget(groups) && { step: 1, label: 'Budget', value: f.budget ? `₹${inr(f.budget)}` : "Not sure yet / let's discuss" },
   ].filter((r) => r && r.value)
 }
 
@@ -279,7 +281,7 @@ export default function Contact() {
   const groups = groupsFor(form.services, services)
   const priced = form.services
     .map((t) => services.find((s) => s.title === t))
-    .filter((s) => s?.pricing?.length)
+    .filter((s) => s?.pricing?.length && GROUP_OF[s.id] !== 'rental')
   const offersOf = (id) => (services.find((x) => x.id === id)?.offers || []).map((o) => o.title).filter(Boolean)
   const gearCats = [...new Set(equipment.map((e) => e.category))]
   const cat = gearCat || gearCats[0]
@@ -551,6 +553,9 @@ export default function Contact() {
                                     )}
                                   </div>
                                 )}
+                                <p className="text-small text-ink-700 sm:col-span-2">
+                                  Each item has a fixed per-day rate. We send the total for your dates with the quote.
+                                </p>
                               </>
                             )}
 
@@ -646,46 +651,48 @@ export default function Contact() {
                           </Group>
                         ))}
 
-                        <Group title={groups.length > 1 ? 'Budget' : null}>
-                          <div className="sm:col-span-2">
-                            <label htmlFor="f-budget" className="block text-[15px] font-semibold text-ink-950">
-                              Approx budget <span className="font-normal text-ink-700">(optional)</span>
-                            </label>
-                            <div className="mt-2 flex flex-wrap items-center gap-3">
-                              <div className="flex w-full max-w-[16rem]">
-                                <span className="inline-flex items-center rounded-l-[3px] border border-r-0 border-ink-600/50 bg-cream-200 px-3 text-ink-900">
-                                  ₹
-                                </span>
-                                <input
-                                  id="f-budget"
-                                  inputMode="numeric"
-                                  autoComplete="off"
-                                  placeholder="e.g. 1,50,000"
-                                  aria-describedby={priced.length ? 'budget-rates' : undefined}
-                                  value={inr(form.budget)}
-                                  onChange={(e) => {
-                                    const digits = e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9)
-                                    setForm((f) => ({ ...f, budget: digits, budgetUnsure: !digits }))
-                                  }}
-                                  className={`${INPUT} rounded-l-none tabular-nums`}
-                                />
+                        {askBudget(groups) && (
+                          <Group title={groups.length > 1 ? 'Budget' : null}>
+                            <div className="sm:col-span-2">
+                              <label htmlFor="f-budget" className="block text-[15px] font-semibold text-ink-950">
+                                Approx budget <span className="font-normal text-ink-700">(optional)</span>
+                              </label>
+                              <div className="mt-2 flex flex-wrap items-center gap-3">
+                                <div className="flex w-full max-w-[16rem]">
+                                  <span className="inline-flex items-center rounded-l-[3px] border border-r-0 border-ink-600/50 bg-cream-200 px-3 text-ink-900">
+                                    ₹
+                                  </span>
+                                  <input
+                                    id="f-budget"
+                                    inputMode="numeric"
+                                    autoComplete="off"
+                                    placeholder="e.g. 1,50,000"
+                                    aria-describedby={priced.length ? 'budget-rates' : undefined}
+                                    value={inr(form.budget)}
+                                    onChange={(e) => {
+                                      const digits = e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9)
+                                      setForm((f) => ({ ...f, budget: digits, budgetUnsure: !digits }))
+                                    }}
+                                    className={`${INPUT} rounded-l-none tabular-nums`}
+                                  />
+                                </div>
+                                <Chip on={form.budgetUnsure} onClick={() => setForm((f) => ({ ...f, budget: '', budgetUnsure: true }))}>
+                                  Not sure yet / Let’s discuss
+                                </Chip>
                               </div>
-                              <Chip on={form.budgetUnsure} onClick={() => setForm((f) => ({ ...f, budget: '', budgetUnsure: true }))}>
-                                Not sure yet / Let’s discuss
-                              </Chip>
+                              {priced.length > 0 && (
+                                <ul id="budget-rates" className="mt-3 space-y-1 text-small text-ink-700">
+                                  {priced.map((s) => (
+                                    <li key={s.id}>
+                                      <span className="font-semibold text-ink-900">{s.title}:</span>{' '}
+                                      {s.pricing.map((p) => `${p.name} ${p.price} ${p.unit}`).join(' · ')}
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
                             </div>
-                            {priced.length > 0 && (
-                              <ul id="budget-rates" className="mt-3 space-y-1 text-small text-ink-700">
-                                {priced.map((s) => (
-                                  <li key={s.id}>
-                                    <span className="font-semibold text-ink-900">{s.title}:</span>{' '}
-                                    {s.pricing.map((p) => `${p.name} ${p.price} ${p.unit}`).join(' · ')}
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                        </Group>
+                          </Group>
+                        )}
                       </div>
                     )}
 
