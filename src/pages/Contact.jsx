@@ -94,8 +94,7 @@ const INITIAL = {
   deadline: '',
   growthNeeds: [],
   growthStart: '',
-  otherDate: '',
-  otherPlace: '',
+  otherWhat: '',
   budget: '',
   budgetUnsure: true,
   name: '',
@@ -154,7 +153,6 @@ function validate(step, f, groups) {
       podcast: ['podDate'],
       web: ['deadline'],
       growth: ['growthStart'],
-      other: ['otherDate'],
     }
     groups.flatMap((g) => shown[g]).forEach((k) => {
       if (f[k] && f[k] < today()) e[k] = 'This date has passed. Pick today or a later date.'
@@ -200,22 +198,22 @@ function answers(f, groups) {
     has('web') && { step: 1, label: 'Live by', value: nice(f.deadline) },
     has('growth') && { step: 1, label: 'Help with', value: list(f.growthNeeds) },
     has('growth') && { step: 1, label: 'Start by', value: nice(f.growthStart) },
-    has('other') && { step: 1, label: 'Date', value: nice(f.otherDate) },
-    has('other') && { step: 1, label: 'Place', value: f.otherPlace },
+    has('other') && { step: 1, label: 'Looking for', value: f.otherWhat },
     { step: 1, label: 'Budget', value: f.budget ? `₹${inr(f.budget)}` : "Not sure yet / let's discuss" },
   ].filter((r) => r && r.value)
 }
 
 /** One readable line for the sheet's message column (the sheet keeps its seven columns). */
-function summary(f, groups) {
-  return [
-    ...answers(f, groups)
-      .filter((r) => r.step === 1)
-      .map((r) => `${r.label}: ${r.value}`),
-    `Reply on WhatsApp: ${f.whatsapp ? 'Yes' : 'No'}`,
-    f.link && `Reference: ${f.link}`,
-    f.message && `Message: ${f.message}`,
-  ]
+// Sheet "Event Detail": the step-2 answers
+function detail(f, groups) {
+  return answers(f, groups)
+    .filter((r) => r.step === 1)
+    .map((r) => `${r.label}: ${r.value}`)
+    .join(' | ')
+}
+// Sheet "Message": what the client wrote, and how to reply
+function note(f) {
+  return [f.message && f.message.trim(), f.link && `Reference: ${f.link}`, `Reply on WhatsApp: ${f.whatsapp ? 'Yes' : 'No'}`]
     .filter(Boolean)
     .join(' | ')
 }
@@ -305,10 +303,12 @@ export default function Contact() {
     setSending(true)
     const payload = {
       name: form.name.trim(),
-      phone: `+91 ${form.phone.replace(/\D/g, '')}`,
+      // Plain digits: a leading "+" makes Google Sheets read the cell as a formula (#ERROR!)
+      phone: form.phone.replace(/\D/g, ''),
       email: form.email.trim(),
       eventType: form.services.join(', ') || 'General Enquiry',
-      message: summary(form, groups),
+      eventDetail: detail(form, groups),
+      message: note(form),
       source: 'Website Contact Form',
       timestamp: new Date().toISOString(),
     }
@@ -632,8 +632,15 @@ export default function Contact() {
 
                             {g === 'other' && (
                               <>
-                                <Field {...dateField('otherDate', 'Date')} />
-                                <Field {...field('otherPlace', { maxLength: 120, label: 'City or venue' })} />
+                                <Field
+                                  {...field('otherWhat', { maxLength: 600,
+                                    label: 'What do you have in mind?',
+                                    hint: "A line or two is enough. Not sure yet? Leave it empty and we'll work it out on a call.",
+                                    multiline: true,
+                                    placeholder: 'e.g. a wedding film, a product shoot, a YouTube channel setup',
+                                    className: 'sm:col-span-2',
+                                  })}
+                                />
                               </>
                             )}
                           </Group>
