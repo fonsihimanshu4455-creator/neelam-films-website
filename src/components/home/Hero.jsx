@@ -4,10 +4,9 @@ import { Volume2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import Button from '../common/Button'
 import VideoModal from '../common/VideoModal'
+import Curtain from './Curtain'
+import { wantCurtain } from './curtainGate'
 
-// Letterbox opens, footage runs alone, then the words come in.
-const BARS = 0.8
-const WORDS_AFTER = 0.75
 const EASE = [0.16, 1, 0.3, 1]
 
 /** Camera-style running timecode (25 fps), counted from page load. */
@@ -37,6 +36,9 @@ export default function Hero() {
   const vid = hero.videoId
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
+  // Curtain on the first Home visit of a session; the words rise as it parts.
+  const [curtain, setCurtain] = useState(wantCurtain)
+  const [go, setGo] = useState(!curtain)
   const [poster, setPoster] = useState(`https://i.ytimg.com/vi_webp/${vid}/maxresdefault.webp`)
   // The YouTube player is ~1 MB of script: mount it only after the page has
   // loaded and the opening has played, and never on data-saver connections.
@@ -70,8 +72,8 @@ export default function Hero() {
       ? {}
       : {
           initial: { y: '108%' },
-          animate: { y: 0 },
-          transition: { duration: 0.9, delay: WORDS_AFTER + i * 0.07, ease: EASE },
+          animate: { y: go ? 0 : '108%' },
+          transition: { duration: 0.9, delay: (curtain ? 0.45 : 0.15) + i * 0.07, ease: EASE },
         }
   return (
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink-950">
@@ -122,26 +124,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Opening: the letterbox bars part like a cinema screen (siblings of the
-          iframe, never its ancestors, so the transform is safe). */}
-      {!reduce && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-30 h-1/2 origin-top bg-ink-950"
-            initial={{ scaleY: 1 }}
-            animate={{ scaleY: 0 }}
-            transition={{ duration: BARS, delay: 0.1, ease: [0.76, 0, 0.24, 1] }}
-          />
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1/2 origin-bottom bg-ink-950"
-            initial={{ scaleY: 1 }}
-            animate={{ scaleY: 0 }}
-            transition={{ duration: BARS, delay: 0.1, ease: [0.76, 0, 0.24, 1] }}
-          />
-        </>
-      )}
+      {curtain && <Curtain onOpen={() => setGo(true)} onDone={() => setCurtain(false)} />}
 
       {/* Camera monitor marks: REC + running timecode, top right */}
       <div
