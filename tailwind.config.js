@@ -18,49 +18,68 @@ export default {
           900: '#4f0f22',
           950: '#2c0712',
         },
-        // Premium gold
+        // Gold: small marks on dark (Ink) backgrounds only
         gold: {
           200: '#f3dfae',
-          300: '#e7c06a', // light gold
-          400: '#d4a24b', // premium gold
+          300: '#e7c06a',
+          400: '#d4a24b', // brand gold
           500: '#c08a2f',
           600: '#a5751f',
           700: '#835c18',
         },
-        // Matte-black text scale
+        // Ink (dark sections) + Grey (body text)
         ink: {
-          950: '#111111',
-          900: '#222222', // matte black text
-          800: '#333333',
-          700: '#666666', // secondary text
-          600: '#888888',
+          950: '#120a0d', // Ink
+          900: '#1f1418', // text on light
+          800: '#3a2f33',
+          700: '#5e5458', // Grey body text
+          600: '#6f6468', // muted text (AA on Bone)
         },
-        // Warm light surfaces (light theme)
+        // Bone light surfaces
         cream: {
-          50: '#ffffff',
-          100: '#fbf8f4', // soft/cream
-          200: '#f3ebe0',
-          300: '#eae1d4', // borders
+          50: '#faf7f2',
+          100: '#f3eee7', // Bone
+          200: '#e9e2d8',
+          300: '#d9cfc3', // hairlines
         },
+        bone: '#f3eee7',
         // Dark theme surfaces
         night: {
-          950: '#140710',
-          900: '#1b0a11', // dark bg
-          800: '#22101a', // dark cards
-          700: '#2e1620',
-          600: '#3a1c29',
+          950: '#120a0d',
+          900: '#120a0d', // Ink
+          800: '#1d1316',
+          700: '#2a1e22',
+          600: '#3a2c31',
         },
         dark: {
-          900: '#1b0a11',
-          800: '#22101a',
-          700: '#2e1620',
+          900: '#120a0d',
+          800: '#1d1316',
+          700: '#2a1e22',
         },
       },
+      // Type roles. Use the role, never a font name, so one face can't end up everywhere.
       fontFamily: {
-        sans: ['Sora', 'Inter', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
-        heading: ['Sora', 'Inter', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'serif'],
+        display: [['Archivo', '"Archivo Display Fallback"', 'sans-serif'], { fontVariationSettings: '"wdth" 72' }],
+        heading: ['"Instrument Serif"', '"Instrument Serif Fallback"', 'serif'],
+        title: ['Archivo', '"Archivo Fallback"', 'sans-serif'],
+        body: ['Archivo', '"Archivo Fallback"', 'sans-serif'],
+        data: ['"IBM Plex Mono"', '"Plex Mono Fallback"', 'monospace'],
+        // Tailwind defaults point at the roles so stray font-sans/serif/mono stay in the system.
+        sans: ['Archivo', '"Archivo Fallback"', 'sans-serif'],
+        serif: ['"Instrument Serif"', '"Instrument Serif Fallback"', 'serif'],
+        mono: ['"IBM Plex Mono"', '"Plex Mono Fallback"', 'monospace'],
+      },
+      // Fluid scale: each level carries its own leading and tracking.
+      fontSize: {
+        display: ['clamp(3.5rem, 9vw, 9rem)', { lineHeight: '0.92', letterSpacing: '-0.02em' }],
+        'display-sm': ['clamp(3rem, 7vw, 6.5rem)', { lineHeight: '0.93', letterSpacing: '-0.018em' }],
+        h2: ['clamp(2.25rem, 4.5vw, 4rem)', { lineHeight: '1.04', letterSpacing: '-0.012em' }],
+        h3: ['clamp(1.5rem, 1.25rem + 0.6vw, 1.75rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        quote: ['clamp(1.5rem, 1.3rem + 0.5vw, 1.75rem)', { lineHeight: '1.3', letterSpacing: '-0.005em' }],
+        stat: ['clamp(3rem, 6vw, 5rem)', { lineHeight: '1', letterSpacing: '-0.02em' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.6' }],
+        body: ['1.0625rem', { lineHeight: '1.6' }],
+        small: ['0.875rem', { lineHeight: '1.5' }],
       },
       letterSpacing: {
         tightest: '-0.04em',

@@ -46,11 +46,11 @@ export default function VideoModal({ open, onClose, videoId, title }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
-            className="aspect-video w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl"
+            className="aspect-video w-full max-w-4xl overflow-hidden rounded-[3px] bg-black shadow-2xl"
           >
             <iframe
               className="h-full w-full"
-              src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
               title={title || 'Video player'}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

@@ -3,32 +3,9 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Google tag (gtag.js) — Google Ads AW-18234415584 + GA4 G-1BMDMRW1XE -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18234415584"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-18234415584');
-      gtag('config', 'G-1BMDMRW1XE');
-    </script>
-
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1050337907651450');
-      fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1050337907651450&ev=PageView&noscript=1" /></noscript>
-    <!-- End Meta Pixel Code -->
+    <!-- Cookie & tracking consent. Google tag (Ads AW-18234415584, GA4 G-1BMDMRW1XE) and
+         Meta Pixel load only after the visitor allows "Ads & analytics". See /privacy. -->
+    <script src="/consent.js" data-gtag="AW-18234415584,G-1BMDMRW1XE" data-pixel="1050337907651450"></script>
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -48,6 +25,47 @@
     <meta name="author" content="Neelam Films" />
     <meta name="robots" content="index, follow" />
 
+    <!-- LocalBusiness structured data (local SEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://www.neelamfilms.com/#business",
+        "name": "Neelam Films",
+        "description": "Delhi's trusted production house & live-event company since 1995 — film production, live event coverage, live streaming, recording & podcast studio, and equipment rental.",
+        "url": "https://www.neelamfilms.com",
+        "logo": "https://www.neelamfilms.com/logo.png",
+        "image": "https://www.neelamfilms.com/logo.png",
+        "telephone": "+919999000873",
+        "email": "info@neelamfilms.com",
+        "priceRange": "₹₹",
+        "foundingDate": "1995",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "E-Block Building No-12, Pandav Nagar, Street No-5",
+          "addressLocality": "Delhi",
+          "addressRegion": "Delhi",
+          "postalCode": "110091",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 28.6143019,
+          "longitude": 77.2877825
+        },
+        "areaServed": "Delhi NCR",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00",
+            "closes": "20:00"
+          }
+        ],
+        "sameAs": ["https://instagram.com/neelam_films"]
+      }
+    </script>
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Neelam Films — Delhi's Trusted Production House Since 1995" />
@@ -65,32 +83,24 @@
       content="30+ years of premium production & live events in Delhi. Trusted by leading brands."
     />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts are self-hosted (no Google Fonts request). -->
+    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
 
     <!-- Instant branded loading screen (shows on every refresh, before JS loads) -->
     <style>
       #app-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
-        background:radial-gradient(60% 60% at 50% 40%,#ffffff 0%,#fbf8f4 100%);
-        transition:opacity .55s ease,visibility .55s ease}
+        background:#f3eee7;
+        transition:opacity .3s ease,visibility .3s ease}
       #app-loader.hide{opacity:0;visibility:hidden}
       #app-loader .al-inner{display:flex;flex-direction:column;align-items:center;gap:24px}
-      #app-loader .al-logo{height:96px;width:auto;display:block;animation:al-pulse 1.6s ease-in-out infinite;
-        filter:drop-shadow(0 8px 20px rgba(122,14,44,.18))}
-      #app-loader .al-ring{width:40px;height:40px;border-radius:50%;
-        border:3px solid #eae1d4;border-top-color:#7A0E2C;animation:al-spin .8s linear infinite}
-      #app-loader .al-text{font-family:'Sora',system-ui,sans-serif;font-size:11px;font-weight:700;
-        letter-spacing:.34em;text-transform:uppercase;color:#9C1C3E}
-      @keyframes al-spin{to{transform:rotate(360deg)}}
-      @keyframes al-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.955);opacity:.82}}
+      #app-loader .al-logo{height:112px;width:auto;display:block}
     </style>
   </head>
   <body>
     <div id="app-loader">
       <div class="al-inner">
-        <img src="/logo.png" alt="Neelam Films" class="al-logo" />
-        <div class="al-ring"></div>
-        <div class="al-text">Neelam Films</div>
+        <img src="/logo.webp" alt="Neelam Films" class="al-logo" width="112" height="112" />
       </div>
     </div>
     <div id="root"></div>

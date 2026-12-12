@@ -3,6 +3,8 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, ArrowRight, MessageCircle, Phone } from 'lucide-react'
 import { useData } from '../context/DataContext'
+import { telHref, waHref } from '../lib/contactLinks'
+import Seo from '../components/common/Seo'
 
 /**
  * Post-submit "Thank you" page.
@@ -26,9 +28,7 @@ export default function ThankYou() {
 
   return (
     <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-5 py-24 md:px-8">
-      {/* soft brand glows */}
-      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-gold-400/10 blur-[130px]" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-primary-600/10 blur-[130px]" />
+      <Seo title="Thank You — Neelam Films" noindex />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -36,12 +36,11 @@ export default function ThankYou() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto max-w-xl text-center"
       >
-        <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary-600 to-primary-800 shadow-glow">
+        <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-primary-700">
           <CheckCircle2 size={40} className="text-white" />
         </div>
 
-        <span className="text-xs font-bold uppercase tracking-[0.3em] text-gold-400">Message received</span>
-        <h1 className="mt-4 font-display text-4xl font-bold text-primary-700 md:text-5xl">
+        <h1 className="mt-4 text-display-sm text-ink-950">
           Thank you!
         </h1>
         <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-ink-700 md:text-lg">
@@ -52,20 +51,28 @@ export default function ThankYou() {
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a
-            href={`https://wa.me/${contact.whatsapp}?text=Hi%20Neelam%20Films`}
+            href={waHref(contact)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-95"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-ink-950 shadow-sm transition hover:brightness-95"
           >
             <MessageCircle size={18} fill="currentColor" /> Chat on WhatsApp
           </a>
           <a
-            href={`tel:${contact.phoneRaw}`}
-            className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3 text-sm font-semibold text-primary-700 transition hover:border-gold-400"
+            href={telHref(contact)}
+            className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3 text-sm font-semibold text-primary-700 transition hover:border-primary-700"
           >
             <Phone size={18} /> {contact.phone}
           </a>
         </div>
+
+        <p className="mx-auto mt-8 max-w-md text-small leading-relaxed text-ink-700">
+          Changed your mind? To stop offers, see the details we hold or have them deleted, write to us from the{' '}
+          <Link to="/privacy#your-rights" className="font-semibold text-primary-700 underline underline-offset-4">
+            Your rights
+          </Link>{' '}
+          section of our Privacy Policy. Withdrawing is as easy as giving consent.
+        </p>
 
         <div className="mt-10">
           <Link

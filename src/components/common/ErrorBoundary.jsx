@@ -37,7 +37,7 @@ export default class ErrorBoundary extends Component {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-cream-100 px-6 text-center">
         <img src="/logo.png" alt="Neelam Films" className="mb-8 h-20 w-auto" />
-        <h1 className="font-display text-2xl font-bold text-primary-700">
+        <h1 className="font-title text-h3 font-semibold text-primary-700">
           Something went wrong
         </h1>
         <p className="mt-3 max-w-md text-sm text-ink-700">

@@ -1,20 +1,25 @@
 import { Link } from 'react-router-dom'
-import { Home } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import Seo from '../components/common/Seo'
+import AsciiLogo from '../components/common/AsciiLogo'
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-      <span className="font-display text-8xl font-extrabold text-gradient">404</span>
-      <h1 className="mt-4 font-display text-2xl font-bold text-white">Page Not Found</h1>
-      <p className="mt-2 max-w-md text-slate-400">
-        The page you're looking for doesn't exist or has been moved.
+    <section className="mx-auto flex min-h-[70vh] max-w-6xl flex-col items-center justify-center px-5 py-16 text-center md:px-8">
+      <Seo title="Page Not Found — Neelam Films" noindex />
+      <AsciiLogo lines={['NEELAM', 'FILMS']} label="Neelam Films" className="h-[170px] sm:h-[300px] md:h-[360px]" />
+      <h1 className="mt-8 font-title text-[1.75rem] font-semibold leading-tight text-ink-950 md:text-[2rem]">
+        404. This page isn&rsquo;t here.
+      </h1>
+      <p className="mt-3 max-w-md text-body text-ink-900">
+        The link may be old, or the page has moved. Start from the home page.
       </p>
       <Link
         to="/"
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-gold-400 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-600"
+        className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-[3px] bg-primary-700 px-6 text-[15px] font-semibold text-bone transition-[background-color,transform] duration-150 hover:bg-primary-800 active:scale-[0.97]"
       >
-        <Home size={18} /> Back to Home
+        <ArrowLeft size={18} aria-hidden="true" /> Back to home
       </Link>
-    </div>
+    </section>
   )
 }

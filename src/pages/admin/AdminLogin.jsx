@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Film, Lock, User, AlertCircle } from 'lucide-react'
+import Seo from '../../components/common/Seo'
 import { useAuth } from '../../context/AuthContext'
 
 export default function AdminLogin() {
@@ -27,6 +28,7 @@ export default function AdminLogin() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-dark-900 px-4">
+      <Seo title="Admin — Neelam Films" noindex />
       {/* backdrop */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-900 to-primary-900/40" />
 

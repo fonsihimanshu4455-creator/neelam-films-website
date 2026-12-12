@@ -11,11 +11,13 @@ import {
   Camera,
   UserSquare,
   Phone,
+  Settings,
   LogOut,
   ExternalLink,
   Menu,
   X,
 } from 'lucide-react'
+import Seo from '../common/Seo'
 import { useAuth } from '../../context/AuthContext'
 
 const NAV = [
@@ -28,6 +30,7 @@ const NAV = [
   { to: '/admin/equipment', label: 'Equipment', icon: Camera },
   { to: '/admin/about', label: 'About / Founder', icon: UserSquare },
   { to: '/admin/contact', label: 'Contact', icon: Phone },
+  { to: '/admin/settings', label: 'Settings', icon: Settings },
 ]
 
 export default function AdminLayout() {
@@ -90,6 +93,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-white/5">
+      <Seo title="Admin — Neelam Films" noindex />
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-64 bg-dark-900 p-4 lg:block">
         {Sidebar}

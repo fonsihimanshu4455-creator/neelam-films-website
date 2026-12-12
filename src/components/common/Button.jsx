@@ -6,12 +6,12 @@ import Magnetic from './Magnetic'
  * Variants: primary (burgundy) | gold | outline | white | ghost | dark
  */
 const VARIANTS = {
-  primary: 'text-white bg-burgundy-grad hover:brightness-110 shadow-soft',
-  gold: 'text-ink-900 bg-gold-grad hover:brightness-105 shadow-glow',
-  outline: 'text-primary-700 border border-primary-700/40 hover:bg-primary-700 hover:text-white',
-  white: 'text-primary-700 bg-white hover:bg-cream-100 shadow-soft',
+  primary: 'text-bone bg-primary-700 hover:bg-primary-800',
+  gold: 'text-bone bg-primary-700 hover:bg-primary-800',
+  outline: 'text-primary-700 border border-primary-700/50 hover:bg-primary-700 hover:text-bone',
+  white: 'text-primary-700 bg-bone hover:bg-cream-50',
   ghost: 'text-ink-900 border border-cream-300 hover:border-primary-700 hover:text-primary-700',
-  dark: 'text-white bg-white/10 border border-white/15 hover:bg-gold-grad hover:text-ink-900',
+  dark: 'text-bone border border-bone/40 hover:border-bone hover:bg-bone/10',
 }
 
 export default function Button({
@@ -20,11 +20,11 @@ export default function Button({
   href,
   variant = 'primary',
   className = '',
-  magnetic = true,
+  magnetic = false,
   ...props
 }) {
   const base =
-    'group relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 ' +
+    'group relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-[15px] font-semibold transition-[background-color,border-color,color,transform] duration-200 active:translate-y-px ' +
     (VARIANTS[variant] || VARIANTS.primary) +
     ' ' +
     className

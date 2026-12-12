@@ -1,54 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,900&family=Sora:wght@300;400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Metric-matched fallbacks (measured from the real fonts) so text does not
+   jump when the web fonts arrive. */
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial'), local('Liberation Sans'); size-adjust: 98.4%; ascent-override: 89.2%; descent-override: 21.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Display Fallback'; src: local('Arial Bold'), local('Arial'), local('Liberation Sans'); font-weight: 700 800; size-adjust: 84%; ascent-override: 104.5%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Serif Fallback'; src: local('Times New Roman'), local('Liberation Serif'); size-adjust: 83.6%; ascent-override: 118.4%; descent-override: 37.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Plex Mono Fallback'; src: local('Courier New'), local('Liberation Mono'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
+
 @layer base {
-  * {
-    font-family: 'Sora', sans-serif;
+  html {
+    font-family: Archivo, 'Archivo Fallback', sans-serif;
+    font-size: 100%;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  /* Characterful display serif for all headings */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: 'Fraunces', Georgia, serif;
-    letter-spacing: -0.015em;
-    color: #7a0e2c;
+  /* Default heading = title role (also what the admin panel gets). */
+  h1, h2, h3, h4 {
+    font-family: Archivo, 'Archivo Fallback', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: #120a0d;
   }
 
-  .font-display {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900;
+  /* Public site roles: H1 display, H2 editorial serif, H3/H4 title. */
+  :where(.site) h1 {
+    font-family: Archivo, 'Archivo Display Fallback', sans-serif;
+    font-variation-settings: 'wdth' 72;
+    font-weight: 780;
+    line-height: 0.92;
     letter-spacing: -0.02em;
   }
-  .font-heading {
-    font-family: 'Sora', sans-serif !important;
-    letter-spacing: -0.01em;
+  :where(.site) h2 {
+    font-family: 'Instrument Serif', 'Instrument Serif Fallback', serif;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.04;
+    letter-spacing: -0.012em;
   }
-  .font-serif {
-    font-family: 'Fraunces', Georgia, serif;
+  :where(.site) p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 2px solid #7a0e2c;
+    outline-offset: 3px;
+  }
+  /* Burgundy disappears on Ink: dark sections get a gold ring */
+  :is(.bg-ink-950, .bg-ink-900, .bg-night-900, .bg-night-800, .bg-night-700) :focus-visible {
+    outline-color: #d4a24b;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  background: #ffffff;
+  background: #f3eee7;
 }
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: #222222;
+  background: #f3eee7;
+  color: #1f1418;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
   background: #7a0e2c;
-  color: #fff;
+  color: #f3eee7;
 }
 
 /* Scrollbar */
@@ -56,12 +80,11 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3ebe0;
+  background: #e9e2d8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4a24b;
-  border-radius: 999px;
-  border: 2px solid #f3ebe0;
+  background: #5e5458;
+  border: 2px solid #e9e2d8;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #7a0e2c;
@@ -75,47 +98,32 @@ body {
   scrollbar-width: none;
 }
 
-/* Dark sections: headings default to warm white (overrides burgundy base) */
+/* Dark (Ink) sections: headings in Bone */
 .bg-night-900 h1,
 .bg-night-900 h2,
 .bg-night-900 h3,
 .bg-night-900 h4,
+.bg-ink-950 h1,
+.bg-ink-950 h2,
+.bg-ink-950 h3,
+.bg-ink-950 h4,
+.bg-primary-700 h2,
 .bg-navy h1,
 .bg-navy h2,
 .bg-navy h3,
 .bg-navy h4 {
-  color: #f7f1e8;
+  color: #f3eee7;
 }
 
 @layer components {
-  /* Gold gradient text */
-  .text-gradient {
-    background-image: linear-gradient(120deg, #e7c06a 0%, #d4a24b 50%, #a5751f 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Legacy emphasis classes: solid colour, no gradient */
+  .text-gradient,
+  .text-burgundy-gradient,
+  .text-shimmer {
+    color: inherit;
   }
   .text-gold {
-    background-image: linear-gradient(120deg, #e7c06a 0%, #d4a24b 55%, #a5751f 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  /* Burgundy gradient text */
-  .text-burgundy-gradient {
-    background-image: linear-gradient(120deg, #9c1c3e 0%, #7a0e2c 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .text-shimmer {
-    background: linear-gradient(110deg, #9c1c3e 30%, #d4a24b 50%, #9c1c3e 70%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 6s linear infinite;
+    color: #d4a24b;
   }
 
   .glass {
@@ -126,17 +134,42 @@ body {
 
   /* Brand gradients for buttons/fills */
   .bg-burgundy-grad {
-    background-image: linear-gradient(135deg, #7a0e2c 0%, #9c1c3e 100%);
+    background-color: #7a0e2c;
   }
   .bg-gold-grad {
-    background-image: linear-gradient(135deg, #e7c06a 0%, #d4a24b 100%);
+    background-color: #d4a24b;
   }
 
   .shadow-soft {
     box-shadow: 0 1px 2px rgba(122, 14, 44, 0.06), 0 18px 44px -18px rgba(122, 14, 44, 0.22);
   }
   .shadow-glow {
-    box-shadow: 0 12px 34px -12px rgba(212, 162, 75, 0.55);
+    box-shadow: none;
+  }
+
+  /* Trendy nav "text roll / flip" hover */
+  .nav-flip {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    line-height: 1.15;
+    height: 1.15em;
+  }
+  .nav-flip__inner {
+    display: block;
+    transition: transform 0.42s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  .nav-flip__inner > span {
+    display: block;
+  }
+  /* revealed (second) copy colour */
+  .nav-flip__inner > span:last-child {
+    color: #7a0e2c;
+  }
+  .group:hover .nav-flip__inner,
+  .nav-flip:hover .nav-flip__inner {
+    transform: translateY(-50%);
   }
 
   .link-underline {
@@ -161,43 +194,24 @@ body {
 
   /* Section bases */
   .bg-paper {
-    background: #ffffff;
+    background: #faf7f2;
   }
   .bg-cream-soft {
-    background: #fbf8f4;
+    background: #f3eee7;
   }
   .bg-navy,
   .bg-night {
-    background: #1b0a11;
+    background: #120a0d;
   }
 
-  /* Subtle geometric textures */
-  .pattern-grid {
-    background-image:
-      linear-gradient(rgba(122, 14, 44, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(122, 14, 44, 0.05) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  .pattern-dots {
-    background-image: radial-gradient(rgba(122, 14, 44, 0.12) 1.2px, transparent 1.2px);
-    background-size: 26px 26px;
-  }
-  .pattern-dots-dark {
-    background-image: radial-gradient(rgba(212, 162, 75, 0.12) 1.2px, transparent 1.2px);
-    background-size: 26px 26px;
-  }
-  .pattern-diamond-dark {
-    background-image:
-      linear-gradient(45deg, rgba(212, 162, 75, 0.07) 1px, transparent 1px),
-      linear-gradient(-45deg, rgba(212, 162, 75, 0.07) 1px, transparent 1px);
-    background-size: 54px 54px;
-  }
+  /* Old decorative textures: retired (kept as no-ops so inner pages stay valid) */
+  .pattern-grid,
+  .pattern-dots,
+  .pattern-dots-dark,
+  .pattern-diamond-dark,
   .pattern-crosshatch,
   .pattern-triangles {
-    background-image:
-      linear-gradient(45deg, rgba(122, 14, 44, 0.06) 1px, transparent 1px),
-      linear-gradient(-45deg, rgba(122, 14, 44, 0.06) 1px, transparent 1px);
-    background-size: 54px 54px;
+    background-image: none;
   }
 }
 
@@ -235,3 +249,95 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .page-fade { animation: none; }
 }
+
+/* Client logos: one ink-grey for all. Grayscale, then darken so pale marks
+   (yellow DHL, light badges) still read; multiply drops white logo boxes.
+   Hover brings the logo's own colours back without touching the loop speed. */
+.logo-ink {
+  filter: grayscale(1) brightness(0.62) contrast(1.35);
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  transition: filter 0.3s, opacity 0.3s;
+}
+.logo-ink:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* Section subtitles on dark sections */
+:is(.bg-ink-950, .bg-ink-900, .bg-night-900, .bg-night-800, .bg-night-700) .section-sub {
+  color: #e9e2d8;
+}
+:is(.bg-ink-950, .bg-ink-900, .bg-night-900, .bg-night-800, .bg-night-700) .section-title {
+  color: #f3eee7;
+}
+
+/* Border Beam: a slow gold light that runs round the Home CTA card. The only glow on the site. */
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background:
+    conic-gradient(from var(--beam-angle), transparent 0deg, transparent 250deg, rgba(212, 162, 75, 0.25) 310deg, #d4a24b 352deg, transparent 360deg),
+    rgba(212, 162, 75, 0.18);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beam-spin 7s linear infinite;
+}
+@keyframes beam-spin {
+  to { --beam-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .border-beam { animation: none; background: rgba(212, 162, 75, 0.35); }
+}
+
+/*
+  From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/smart-moth-68 / MIT License, Copyright (c) adamgiebl (Adam Giebl)
+  Ported to the Neelam theme: burgundy fill, Bone text, Archivo 600, 3px radius, named transitions instead of `all`.
+*/
+.nf-send-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.5rem 0 1.1rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: #7a0e2c;
+  color: #f3eee7;
+  font-family: Archivo, 'Archivo Fallback', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
+}
+.nf-send-btn svg { display: block; transform-origin: center center; transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.nf-send-btn span { display: block; margin-left: 0.4em; transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.nf-send-btn:active:not(:disabled) { transform: scale(0.97); }
+.nf-send-btn:disabled { cursor: progress; }
+@media (hover: hover) and (pointer: fine) {
+  .nf-send-btn:hover:not(:disabled) { background: #5f0a22; }
+  .nf-send-btn:hover:not(:disabled) .svg-wrapper { animation: nf-fly 0.6s ease-in-out infinite alternate; }
+  .nf-send-btn:hover:not(:disabled) svg { transform: translateX(3.6em) rotate(45deg) scale(1.1); }
+  .nf-send-btn:hover:not(:disabled) span { transform: translateX(8em); }
+}
+@keyframes nf-fly { from { transform: translateY(0.1em); } to { transform: translateY(-0.1em); } }
+@media (prefers-reduced-motion: reduce) {
+  .nf-send-btn .svg-wrapper { animation: none !important; }
+  .nf-send-btn svg, .nf-send-btn span { transition: none; }
+  .nf-send-btn:hover span { transform: none !important; }
+  .nf-send-btn:hover svg { transform: rotate(45deg) !important; }
+}
+
+/* iOS Safari draws date inputs shorter than other fields and centres the value; match the text inputs. */
+input[type='date'] { -webkit-appearance: none; appearance: none; text-align: left; }
+input[type='date']::-webkit-date-and-time-value { text-align: left; }
