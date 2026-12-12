@@ -50,7 +50,7 @@ export default function VideoModal({ open, onClose, videoId, title }) {
           >
             <iframe
               className="h-full w-full"
-              src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
               title={title || 'Video player'}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

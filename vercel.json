@@ -9,6 +9,10 @@
     { "source": "/mail", "destination": "https://webmail.neelamfilms.com:2096", "permanent": false },
     { "source": "/cpanel", "destination": "https://cpanel.neelamfilms.com:2083", "permanent": false }
   ],
+  "headers": [
+    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
   "rewrites": [
     { "source": "/live-events", "destination": "/live-events.html" },
     { "source": "/camera-rental", "destination": "/camera-rental.html" },

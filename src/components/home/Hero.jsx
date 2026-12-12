@@ -4,6 +4,7 @@ import { Volume2 } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 import Button from '../common/Button'
 import VideoModal from '../common/VideoModal'
+import { useConsent } from '../../lib/consent'
 
 // Letterbox opens, footage runs alone, then the words come in.
 const BARS = 0.8
@@ -40,9 +41,12 @@ export default function Hero() {
   const [poster, setPoster] = useState(`https://i.ytimg.com/vi_webp/${vid}/maxresdefault.webp`)
   // The YouTube player is ~1 MB of script: mount it only after the page has
   // loaded and the opening has played, and never on data-saver connections.
+  // Poster and footage come from YouTube, so both wait for "Embedded media" consent;
+  // until then the hero is the dark stage with the words.
+  const media = !!useConsent()?.media
   const [showVideo, setShowVideo] = useState(false)
   useEffect(() => {
-    if (reduce || navigator.connection?.saveData) return
+    if (!media || reduce || navigator.connection?.saveData) return
     let t
     const start = () => (t = setTimeout(() => setShowVideo(true), 1200))
     if (document.readyState === 'complete') start()
@@ -51,7 +55,7 @@ export default function Hero() {
       clearTimeout(t)
       window.removeEventListener('load', start)
     }
-  }, [reduce])
+  }, [reduce, media])
 
   // 16:9 cover sizing: fills the screen edge-to-edge, cropping instead of letterboxing.
   const cover = {
@@ -76,7 +80,7 @@ export default function Hero() {
   return (
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink-950">
       {/* Poster first (also the whole picture when motion is reduced) */}
-      <img
+      {media && <img
         src={poster}
         onError={() =>
           setPoster((p) =>
@@ -89,15 +93,15 @@ export default function Hero() {
         aria-hidden="true"
         style={cover}
         className="object-cover"
-      />
-      {showVideo && (
+      />}
+      {media && showVideo && (
         <div className="absolute inset-0 overflow-hidden">
           <iframe
             title="Neelam Films showreel (muted)"
             tabIndex={-1}
             aria-hidden="true"
             style={cover}
-            src={`https://www.youtube.com/embed/${vid}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&cc_load_policy=0&iv_load_policy=3&playlist=${vid}`}
+            src={`https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&cc_load_policy=0&iv_load_policy=3&playlist=${vid}`}
             allow="autoplay; encrypted-media"
             frameBorder="0"
           />

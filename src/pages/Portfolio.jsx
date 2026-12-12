@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Play, ArrowUpRight } from 'lucide-react'
 import { useData } from '../context/DataContext'
+import ClickToLoad from '../components/common/ClickToLoad'
 import Seo from '../components/common/Seo'
 import VideoModal from '../components/common/VideoModal'
 import CTASection from '../components/common/CTASection'
@@ -31,13 +32,12 @@ export default function Portfolio() {
         </p>
 
         <div className="relative mt-10 aspect-video w-full overflow-hidden bg-black">
-          <iframe
+          <ClickToLoad
             title="Neelam Films showreel"
-            src={`https://www.youtube.com/embed/${hero.videoId}?rel=0&modestbranding=1`}
-            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-            allowFullScreen
-            loading="lazy"
+            src={`https://www.youtube-nocookie.com/embed/${hero.videoId}?rel=0&autoplay=1&playsinline=1`}
+            note="The video plays from YouTube (youtube-nocookie.com). Nothing loads from YouTube until you press play."
             className="absolute inset-0 h-full w-full"
+            iframeProps={{ allow: 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowFullScreen: true }}
           />
         </div>
 

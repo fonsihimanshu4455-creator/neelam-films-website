@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useData } from '../context/DataContext'
@@ -8,6 +8,9 @@ import Faq from '../components/common/Faq'
 import ContactLink from '../components/common/ContactLink'
 import { mailHref, mapHref, telHref, waHref } from '../lib/contactLinks'
 import { faqSchema } from '../lib/faqSchema'
+import { consentVersion } from '../lib/consent'
+import { SHEET_ENDPOINT } from '../lib/sheet'
+import ClickToLoad from '../components/common/ClickToLoad'
 
 const faqsFor = (contact) => [
   {
@@ -32,10 +35,9 @@ const faqsFor = (contact) => [
   },
 ]
 
-// Same Google Apps Script endpoint used by the landing pages → logs to the "Leads" sheet.
+// SHEET_ENDPOINT (lib/sheet) is the Apps Script the landing pages use too → "Leads" sheet.
 // The payload keeps the same seven keys; the new answers travel inside `message`,
 // so the sheet and the script need no new columns.
-const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfg6fbi_k9mB1cOA6SgAWI1T-qHb8Fdw996LB8iFmVuGnhsuGPEg6aFS67qzOka6teuA/exec'
 
 const STEPS = ['What you need', 'Details', 'About you']
 const TITLES = ['What do you need?', 'Tell us the details', 'Who should we reply to?']
@@ -103,6 +105,8 @@ const INITIAL = {
   email: '',
   message: '',
   link: '',
+  marketing: false, // separate opt-in for offers; never needed for a reply
+  website: '', // honeypot: hidden from people, bots fill it
 }
 
 // Local date (en-CA gives YYYY-MM-DD); toISOString would give yesterday before 5:30 AM in India
@@ -215,7 +219,9 @@ function detail(f, groups) {
 }
 // Sheet "Message": what the client wrote, and how to reply
 function note(f) {
-  return [f.message && f.message.trim(), f.link && `Reference: ${f.link}`, `Reply on WhatsApp: ${f.whatsapp ? 'Yes' : 'No'}`]
+  // The consent record rides in the message so the Sheet's columns stay the same.
+  const consent = `Consent: notice v${consentVersion()} at ${new Date().toISOString()} | Marketing: ${f.marketing ? 'Yes' : 'No'} | Page: ${window.location.href}`
+  return [f.message && f.message.trim(), f.link && `Reference: ${f.link}`, `Reply on WhatsApp: ${f.whatsapp ? 'Yes' : 'No'}`, consent]
     .filter(Boolean)
     .join(' | ')
 }
@@ -303,6 +309,14 @@ export default function Contact() {
     }
 
     setSending(true)
+    if (form.website) {
+      // A bot filled the hidden field: look sent, send nothing.
+      save(null)
+      setSending(false)
+      moved.current = true
+      setSent(true)
+      return
+    }
     const payload = {
       name: form.name.trim(),
       // Plain digits: a leading "+" makes Google Sheets read the cell as a formula (#ERROR!)
@@ -739,6 +753,32 @@ export default function Contact() {
                             })}
                           />
                         </div>
+                        <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+                          <label>
+                            Leave this empty
+                            <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => set('website', e.target.value)} />
+                          </label>
+                        </div>
+                        <label className="mt-8 flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-ink-900">
+                          <input
+                            type="checkbox"
+                            checked={form.marketing}
+                            onChange={(e) => set('marketing', e.target.checked)}
+                            className="mt-1 h-5 w-5 shrink-0 accent-primary-700"
+                          />
+                          <span>
+                            Also send me occasional offers on WhatsApp, SMS or email.{' '}
+                            <span className="text-ink-700">Optional. You can stop them any time.</span>
+                          </span>
+                        </label>
+                        <p className="mt-5 text-small leading-relaxed text-ink-700">
+                          We use your name, phone, email and the answers above only to reply to this enquiry and prepare your quote.
+                          We keep enquiries for a limited time and you can ask us to delete yours. Read the{' '}
+                          <Link to="/privacy" className="font-semibold text-primary-700 underline underline-offset-4">
+                            Privacy Policy
+                          </Link>
+                          .
+                        </p>
                       </div>
                     )}
                   </motion.fieldset>
@@ -810,12 +850,14 @@ export default function Contact() {
 
             {contact.mapEmbed && (
               <div className="mt-8">
-                <iframe
+                <ClickToLoad
+                  kind="map"
                   title="Neelam Films on Google Maps"
                   src={contact.mapEmbed}
+                  autoWithConsent
+                  note="The map loads from Google Maps, which may set cookies. Nothing loads until you ask."
                   className="block aspect-[4/3] w-full rounded-[3px] border border-cream-300"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  iframeProps={{ loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade' }}
                 />
                 <a
                   href={mapHref(contact)}

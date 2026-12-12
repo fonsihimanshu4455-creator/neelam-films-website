@@ -66,6 +66,14 @@ export default function ThankYou() {
           </a>
         </div>
 
+        <p className="mx-auto mt-8 max-w-md text-small leading-relaxed text-ink-700">
+          Changed your mind? To stop offers, see the details we hold or have them deleted, write to us from the{' '}
+          <Link to="/privacy#your-rights" className="font-semibold text-primary-700 underline underline-offset-4">
+            Your rights
+          </Link>{' '}
+          section of our Privacy Policy. Withdrawing is as easy as giving consent.
+        </p>
+
         <div className="mt-10">
           <Link
             to="/"

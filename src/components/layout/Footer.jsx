@@ -131,9 +131,31 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream-300">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-sm md:px-8">
-          © {new Date().getFullYear()} Neelam Films. All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-6 text-sm md:px-8">
+          <p>© {new Date().getFullYear()} Neelam Films. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-1">
+            {[
+              { label: 'Privacy Policy', to: '/privacy' },
+              { label: 'Terms', to: '/terms' },
+              { label: 'Refund & Cancellation', to: '/refund-cancellation' },
+            ].map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-primary-700 hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                data-cookie-settings
+                className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-primary-700 hover:underline"
+              >
+                Cookie settings
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   )

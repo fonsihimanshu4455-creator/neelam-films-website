@@ -3,32 +3,9 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Google tag (gtag.js) — Google Ads AW-18234415584 + GA4 G-1BMDMRW1XE -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18234415584"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-18234415584');
-      gtag('config', 'G-1BMDMRW1XE');
-    </script>
-
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1050337907651450');
-      fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1050337907651450&ev=PageView&noscript=1" /></noscript>
-    <!-- End Meta Pixel Code -->
+    <!-- Cookie & tracking consent. Google tag (Ads AW-18234415584, GA4 G-1BMDMRW1XE) and
+         Meta Pixel load only after the visitor allows "Ads & analytics". See /privacy. -->
+    <script src="/consent.js" data-gtag="AW-18234415584,G-1BMDMRW1XE" data-pixel="1050337907651450"></script>
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -106,17 +83,9 @@
       content="30+ years of premium production & live events in Delhi. Trusted by leading brands."
     />
 
-    <link rel="preconnect" href="https://i.ytimg.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Only the axes/weights the type roles use: Archivo variable (width + weight), Instrument Serif roman + italic, Plex Mono 400 -->
-    <!-- Loaded without blocking the first paint; metric-matched fallbacks cover the swap -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
+    <!-- Fonts are self-hosted (no Google Fonts request). -->
+    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
 
     <!-- Instant branded loading screen (shows on every refresh, before JS loads) -->
     <style>
